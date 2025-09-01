@@ -80,9 +80,21 @@ class _CustomTextFieldState extends State<CustomTextField> {
           focusNode: focusNode,
           controller: widget.controller,
           obscureText: _isObcureText,
-          style: textStyles.labelMedium,
+          style: textStyles.labelMedium?.copyWith(
+            color: _currentState == TextFieldState.error
+                ? colorStyle.textNegative
+                : colorStyle.textPrimary,
+          ),
           obscuringCharacter: '*',
-          validator: widget.validator,
+          validator: (value) {
+            final result = widget.validator?.call(value);
+            setState(() {
+              _currentState = result == null
+                  ? TextFieldState.success
+                  : TextFieldState.error;
+            });
+            return result;
+          },
           decoration: InputDecoration(
             suffixIcon: widget.isObscureText == true
                 ? IconButton(
