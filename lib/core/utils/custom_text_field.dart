@@ -39,9 +39,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
       setState(() {
         if (focusNode.hasFocus) {
           _currentState = TextFieldState.focused;
-        }
-        if (!focusNode.hasFocus) {
-          _currentState = TextFieldState.initial;
+        } else {
+          final result = widget.validator?.call(widget.controller.text);
+          _currentState = result == null
+              ? TextFieldState.success
+              : TextFieldState.error;
         }
       });
     });
@@ -83,19 +85,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
           style: textStyles.labelMedium?.copyWith(
             color: _currentState == TextFieldState.error
                 ? colorStyle.textNegative
+                : _currentState == TextFieldState.success
+                ? colorStyle.textPositive
                 : colorStyle.textPrimary,
           ),
           obscuringCharacter: '*',
           validator: (value) {
-            final result = widget.validator?.call(value);
-            setState(() {
-              _currentState = result == null
-                  ? TextFieldState.success
-                  : TextFieldState.error;
-            });
-            return result;
+            _validate(value);
+            return widget.validator?.call(value);
           },
           decoration: InputDecoration(
+            errorStyle: textStyles.labelSmall?.copyWith(
+              color: colorStyle.textNegative,
+            ),
             suffixIcon: widget.isObscureText == true
                 ? IconButton(
                     onPressed: () {
@@ -130,5 +132,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
         ),
       ],
     );
+  }
+
+  void _validate(String? value) {
+    final result = widget.validator?.call(value);
+    setState(() {
+      _currentState = result == null
+          ? TextFieldState.success
+          : TextFieldState.error;
+    });
   }
 }

@@ -3,6 +3,7 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,9 +15,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _keyForm = GlobalKey<FormState>();
   bool isButtonEnabled = false;
-
-  String? validatorEmail;
-  String? validatorPassword;
 
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -77,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     title: 'E-mail',
                     hintText: 'Enter your e-mail',
                     controller: _emailController,
-                    validator: (_) => validatorEmail,
+                    validator: (value) => validatorEmail(value),
                   ),
                   SizedBox(height: 16),
                   CustomTextField(
@@ -85,7 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     hintText: 'Enter your password',
                     controller: _passwordController,
                     isObscureText: true,
-                    validator: (_) => validatorPassword,
+                    validator: validatorPassword,
                   ),
                 ],
               ),
@@ -103,14 +101,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   title: 'Continue',
                   onTap: isButtonEnabled
                       ? () async {
-                          validatorEmail;
-                          validatorPassword;
-
-                          setState(() {
-                            validatorEmail = 'Enter correct email';
-                            validatorPassword = 'Enter correct password';
-                          });
-                          _keyForm.currentState!.validate();
+                          if (_keyForm.currentState!.validate()) {
+                            print('Okey');
+                          }
+                          ;
                         }
                       : null,
                 ),

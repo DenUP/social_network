@@ -1,8 +1,7 @@
-String? validatorEmail(String? value, bool isEmailRegistered) {
+String? validatorEmail(String? value,) {
   if (value == null || value.isEmpty) return 'Enter correct email';
   final pattern = r'^[^@]+@[^@]+\.[^@]+';
   if (!RegExp(pattern).hasMatch(value)) return 'Enter correct email';
-  if (isEmailRegistered) return 'Email is already registered';
   return null;
 }
 
