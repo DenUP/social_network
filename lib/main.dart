@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:share_your_tales/core/routing/app_routing.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/dependecy_injection.dart';
 
-void main() {
+Future<void> main() async {
+  await init();
   runApp(const MyApp());
 }
 

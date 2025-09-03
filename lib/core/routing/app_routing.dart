@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:share_your_tales/core/routing/route_constant.dart';
-import 'package:share_your_tales/features/auth/pages/login_screen.dart';
-import 'package:share_your_tales/features/auth/pages/register_screen.dart';
+import 'package:share_your_tales/features/auth/presentation/pages/login_screen.dart';
+import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
 import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
 
