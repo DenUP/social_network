@@ -4,7 +4,13 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 class CustomButton extends StatelessWidget {
   final String title;
   final VoidCallback? onTap;
-  const CustomButton({super.key, required this.title, required this.onTap});
+  final bool isLoading;
+  const CustomButton({
+    super.key,
+    required this.title,
+    required this.onTap,
+    required this.isLoading,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,16 +31,21 @@ class CustomButton extends StatelessWidget {
           ),
         ),
         onPressed: onTap,
-        child: Text(
-          title,
-          style: textStyles.bodyMedium?.copyWith(
-            color: onTap == null
-                ? colorStyle.textDisable
-                : lightTheme
-                ? colorStyle.textContrast
-                : colorStyle.textAccent,
-          ),
-        ),
+        child: isLoading
+            ? CircularProgressIndicator(
+                strokeWidth: 2,
+                color: colorStyle.iconContrast,
+              )
+            : Text(
+                title,
+                style: textStyles.bodyMedium?.copyWith(
+                  color: onTap == null
+                      ? colorStyle.textDisable
+                      : lightTheme
+                      ? colorStyle.textContrast
+                      : colorStyle.textAccent,
+                ),
+              ),
       ),
     );
   }
