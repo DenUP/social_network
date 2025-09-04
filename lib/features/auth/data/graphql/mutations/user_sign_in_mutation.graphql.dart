@@ -1,3 +1,4 @@
+import '../../../../../core/graphql/fragments/user_fragments.graphql.dart';
 import '../../../../../core/graphql/schema.graphql.dart';
 import 'package:gql/ast.dart';
 
@@ -262,19 +263,9 @@ const documentNodeMutationUserSignIn = DocumentNode(
                   directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
-                      FieldNode(
-                        name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'UserModel'),
                         directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'firstName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
@@ -352,6 +343,7 @@ const documentNodeMutationUserSignIn = DocumentNode(
         ],
       ),
     ),
+    fragmentDefinitionUserModel,
   ],
 );
 
@@ -372,9 +364,7 @@ class Mutation$UserSignIn$userSignIn {
       token: (l$token as String?),
       user: l$user == null
           ? null
-          : Mutation$UserSignIn$userSignIn$user.fromJson(
-              (l$user as Map<String, dynamic>),
-            ),
+          : Fragment$UserModel.fromJson((l$user as Map<String, dynamic>)),
       problem: l$problem == null
           ? null
           : Mutation$UserSignIn$userSignIn$problem.fromJson(
@@ -386,7 +376,7 @@ class Mutation$UserSignIn$userSignIn {
 
   final String? token;
 
-  final Mutation$UserSignIn$userSignIn$user? user;
+  final Fragment$UserModel? user;
 
   final Mutation$UserSignIn$userSignIn$problem? problem;
 
@@ -464,11 +454,11 @@ abstract class CopyWith$Mutation$UserSignIn$userSignIn<TRes> {
 
   TRes call({
     String? token,
-    Mutation$UserSignIn$userSignIn$user? user,
+    Fragment$UserModel? user,
     Mutation$UserSignIn$userSignIn$problem? problem,
     String? $__typename,
   });
-  CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> get user;
+  CopyWith$Fragment$UserModel<TRes> get user;
   CopyWith$Mutation$UserSignIn$userSignIn$problem<TRes> get problem;
 }
 
@@ -490,9 +480,7 @@ class _CopyWithImpl$Mutation$UserSignIn$userSignIn<TRes>
   }) => _then(
     Mutation$UserSignIn$userSignIn(
       token: token == _undefined ? _instance.token : (token as String?),
-      user: user == _undefined
-          ? _instance.user
-          : (user as Mutation$UserSignIn$userSignIn$user?),
+      user: user == _undefined ? _instance.user : (user as Fragment$UserModel?),
       problem: problem == _undefined
           ? _instance.problem
           : (problem as Mutation$UserSignIn$userSignIn$problem?),
@@ -502,14 +490,11 @@ class _CopyWithImpl$Mutation$UserSignIn$userSignIn<TRes>
     ),
   );
 
-  CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> get user {
+  CopyWith$Fragment$UserModel<TRes> get user {
     final local$user = _instance.user;
     return local$user == null
-        ? CopyWith$Mutation$UserSignIn$userSignIn$user.stub(_then(_instance))
-        : CopyWith$Mutation$UserSignIn$userSignIn$user(
-            local$user,
-            (e) => call(user: e),
-          );
+        ? CopyWith$Fragment$UserModel.stub(_then(_instance))
+        : CopyWith$Fragment$UserModel(local$user, (e) => call(user: e));
   }
 
   CopyWith$Mutation$UserSignIn$userSignIn$problem<TRes> get problem {
@@ -531,145 +516,16 @@ class _CopyWithStubImpl$Mutation$UserSignIn$userSignIn<TRes>
 
   call({
     String? token,
-    Mutation$UserSignIn$userSignIn$user? user,
+    Fragment$UserModel? user,
     Mutation$UserSignIn$userSignIn$problem? problem,
     String? $__typename,
   }) => _res;
 
-  CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> get user =>
-      CopyWith$Mutation$UserSignIn$userSignIn$user.stub(_res);
+  CopyWith$Fragment$UserModel<TRes> get user =>
+      CopyWith$Fragment$UserModel.stub(_res);
 
   CopyWith$Mutation$UserSignIn$userSignIn$problem<TRes> get problem =>
       CopyWith$Mutation$UserSignIn$userSignIn$problem.stub(_res);
-}
-
-class Mutation$UserSignIn$userSignIn$user {
-  Mutation$UserSignIn$userSignIn$user({
-    required this.id,
-    this.firstName,
-    this.$__typename = 'UserModel',
-  });
-
-  factory Mutation$UserSignIn$userSignIn$user.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    final l$id = json['id'];
-    final l$firstName = json['firstName'];
-    final l$$__typename = json['__typename'];
-    return Mutation$UserSignIn$userSignIn$user(
-      id: (l$id as String),
-      firstName: (l$firstName as String?),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final String id;
-
-  final String? firstName;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$id = id;
-    _resultData['id'] = l$id;
-    final l$firstName = firstName;
-    _resultData['firstName'] = l$firstName;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$id = id;
-    final l$firstName = firstName;
-    final l$$__typename = $__typename;
-    return Object.hashAll([l$id, l$firstName, l$$__typename]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other is! Mutation$UserSignIn$userSignIn$user ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$id = id;
-    final lOther$id = other.id;
-    if (l$id != lOther$id) {
-      return false;
-    }
-    final l$firstName = firstName;
-    final lOther$firstName = other.firstName;
-    if (l$firstName != lOther$firstName) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Mutation$UserSignIn$userSignIn$user
-    on Mutation$UserSignIn$userSignIn$user {
-  CopyWith$Mutation$UserSignIn$userSignIn$user<
-    Mutation$UserSignIn$userSignIn$user
-  >
-  get copyWith => CopyWith$Mutation$UserSignIn$userSignIn$user(this, (i) => i);
-}
-
-abstract class CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> {
-  factory CopyWith$Mutation$UserSignIn$userSignIn$user(
-    Mutation$UserSignIn$userSignIn$user instance,
-    TRes Function(Mutation$UserSignIn$userSignIn$user) then,
-  ) = _CopyWithImpl$Mutation$UserSignIn$userSignIn$user;
-
-  factory CopyWith$Mutation$UserSignIn$userSignIn$user.stub(TRes res) =
-      _CopyWithStubImpl$Mutation$UserSignIn$userSignIn$user;
-
-  TRes call({String? id, String? firstName, String? $__typename});
-}
-
-class _CopyWithImpl$Mutation$UserSignIn$userSignIn$user<TRes>
-    implements CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> {
-  _CopyWithImpl$Mutation$UserSignIn$userSignIn$user(this._instance, this._then);
-
-  final Mutation$UserSignIn$userSignIn$user _instance;
-
-  final TRes Function(Mutation$UserSignIn$userSignIn$user) _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({
-    Object? id = _undefined,
-    Object? firstName = _undefined,
-    Object? $__typename = _undefined,
-  }) => _then(
-    Mutation$UserSignIn$userSignIn$user(
-      id: id == _undefined || id == null ? _instance.id : (id as String),
-      firstName: firstName == _undefined
-          ? _instance.firstName
-          : (firstName as String?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
-    ),
-  );
-}
-
-class _CopyWithStubImpl$Mutation$UserSignIn$userSignIn$user<TRes>
-    implements CopyWith$Mutation$UserSignIn$userSignIn$user<TRes> {
-  _CopyWithStubImpl$Mutation$UserSignIn$userSignIn$user(this._res);
-
-  TRes _res;
-
-  call({String? id, String? firstName, String? $__typename}) => _res;
 }
 
 class Mutation$UserSignIn$userSignIn$problem {

@@ -2,8 +2,7 @@ mutation UserSignIn($input: SignInRequest!) {
   userSignIn(input: $input) {
     token
     user {
-      id
-      firstName
+     ...UserModel
     }
     problem {
       ... on EmailOrPasswordIncorrectProblem {
