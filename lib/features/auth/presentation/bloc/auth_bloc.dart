@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
 
 part 'auth_event.dart';
@@ -15,8 +16,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _onSignIn(SignInEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     try {
-      final result = await authRepository.signIn(event.email, event.password);
-      print(result);
+      final user = await authRepository.signIn(event.email, event.password);
+      emit(AuthSuccess(user: user));
     } catch (e) {
       emit(AuthError(message: e.toString()));
     }
