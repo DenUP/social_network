@@ -8,7 +8,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   AuthRemoteDataSourceImpl({required this.client});
   @override
-  Future<Map<String, dynamic>> signIn(String email, String password) async {
+  Future<Mutation$UserSignIn$userSignIn> signIn(
+    String email,
+    String password,
+  ) async {
     final variables = Variables$Mutation$UserSignIn(
       input: Input$SignInRequest(email: email, password: password),
     );
@@ -24,18 +27,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (result.hasException) {
       throw result.exception!;
     }
+    final response = Mutation$UserSignIn.fromJson(result.data!);
 
-    final data = result.data?['userSignIn'];
-    if (data == null) throw Exception('Empty data');
-
-    final problem = data['problem'];
-    if (problem != null) throw Exception(problem['message']);
-
-    final token = data['token'] as String?;
-    final user = data['user'] as Map<String, dynamic>?;
-
-    if (token == null) throw Exception('No token');
-
-    return user!;
+    final problem = response.userSignIn.problem;
+    if (problem != null) throw Exception(problem.message);
+    final user = response.userSignIn;
+    return user;
   }
 }
