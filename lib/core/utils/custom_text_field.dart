@@ -36,16 +36,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
     super.initState();
 
     focusNode.addListener(() {
-      setState(() {
-        if (focusNode.hasFocus) {
-          _currentState = TextFieldState.focused;
-        } else {
-          final result = widget.validator?.call(widget.controller.text);
+      if (!focusNode.hasFocus) {
+        final result = widget.validator?.call(widget.controller.text);
+        setState(() {
           _currentState = result == null
               ? TextFieldState.success
               : TextFieldState.error;
-        }
-      });
+        });
+      }
     });
   }
 

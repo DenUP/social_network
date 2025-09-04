@@ -59,6 +59,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                   return Center(child: Text(state.message));
                 }
                 return Form(
+                  autovalidateMode: AutovalidateMode.onUnfocus,
                   key: _keyForm,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +121,6 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                               ),
                             );
                           }
-                          ;
                         }
                       : null,
                 ),
