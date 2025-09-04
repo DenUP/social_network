@@ -1,5 +1,5 @@
 abstract class AuthLocalDataSource {
-  String? getToken();
-  // SaveToken
-  // ClearToken;
+  Future<String?> getToken();
+  Future<void> saveToken(String token);
+  Future<void> clearToken();
 }

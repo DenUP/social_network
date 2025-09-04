@@ -1,3 +1,5 @@
+import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+
 abstract class AuthRepository {
-  Future<Map<String, dynamic>> signIn(String email, String password);
+  Future<User> signIn(String email, String password);
 }
