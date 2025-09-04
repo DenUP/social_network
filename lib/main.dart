@@ -4,6 +4,7 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/dependecy_injection.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await init();
   runApp(const MyApp());
 }

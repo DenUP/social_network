@@ -17,6 +17,7 @@ class LoginScreenView extends StatefulWidget {
 class _LoginScreenViewState extends State<LoginScreenView> {
   final _keyForm = GlobalKey<FormState>();
   bool isButtonEnabled = false;
+  String? serverErrorMessage;
 
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -25,6 +26,16 @@ class _LoginScreenViewState extends State<LoginScreenView> {
   void initState() {
     _emailController.addListener(_validateForm);
     _passwordController.addListener(_validateForm);
+    _emailController.addListener(() {
+      if (serverErrorMessage != null) {
+        setState(() => serverErrorMessage = null);
+      }
+    });
+    _passwordController.addListener(() {
+      if (serverErrorMessage != null) {
+        setState(() => serverErrorMessage = null);
+      }
+    });
     super.initState();
   }
 
@@ -48,17 +59,25 @@ class _LoginScreenViewState extends State<LoginScreenView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 44),
-            child: BlocBuilder<AuthBloc, AuthState>(
-              builder: (context, state) {
-                if (state is AuthError) {
-                  return Center(child: Text(state.message));
-                }
-                return Form(
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthError) {
+          setState(() {
+            serverErrorMessage = state.message;
+          });
+          _keyForm.currentState?.validate();
+        }
+      },
+      builder: (context, state) {
+        return Scaffold(
+          body: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsetsGeometry.symmetric(
+                  horizontal: 16,
+                  vertical: 44,
+                ),
+                child: Form(
                   autovalidateMode: AutovalidateMode.onUnfocus,
                   key: _keyForm,
                   child: Column(
@@ -85,7 +104,12 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                         title: 'E-mail',
                         hintText: 'Enter your e-mail',
                         controller: _emailController,
-                        validator: (value) => validatorEmail(value),
+                        validator: (value) {
+                          if (serverErrorMessage != null) {
+                            return serverErrorMessage;
+                          }
+                          return validatorEmail(value);
+                        },
                       ),
                       SizedBox(height: 16),
                       CustomTextField(
@@ -93,42 +117,49 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                         hintText: 'Enter your password',
                         controller: _passwordController,
                         isObscureText: true,
-                        validator: validatorPassword,
+                        validator: (value) {
+                          if (serverErrorMessage != null) {
+                            return serverErrorMessage;
+                          }
+                          return validatorPassword(value);
+                        },
                       ),
                     ],
                   ),
-                );
-              },
-            ),
-          ),
-          Positioned(
-            bottom: 62,
-            left: 16,
-            right: 16,
-            child: Column(
-              children: [
-                CustimRichText(text: 'No account?', buttonText: 'Register'),
-                SizedBox(height: 20),
-                CustomButton(
-                  title: 'Continue',
-                  onTap: isButtonEnabled
-                      ? () async {
-                          if (_keyForm.currentState!.validate()) {
-                            context.read<AuthBloc>().add(
-                              SignInEvent(
-                                email: _emailController.text.trim(),
-                                password: _passwordController.text.trim(),
-                              ),
-                            );
-                          }
-                        }
-                      : null,
                 ),
-              ],
-            ),
+              ),
+              Positioned(
+                bottom: 62,
+                left: 16,
+                right: 16,
+                child: Column(
+                  children: [
+                    CustimRichText(text: 'No account?', buttonText: 'Register'),
+                    SizedBox(height: 20),
+                    CustomButton(
+                      isLoading: state is AuthLoading,
+                      title: 'Continue',
+                      onTap: isButtonEnabled
+                          ? () async {
+                              if (_keyForm.currentState!.validate()) {
+                                context.read<AuthBloc>().add(
+                                  SignInEvent(
+                                    email: _emailController.text.trim(),
+                                    password: _passwordController.text.trim(),
+                                  ),
+                                );
+                              }
+                              setState(() {});
+                            }
+                          : null,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
