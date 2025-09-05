@@ -1,0 +1,13 @@
+mutation UserSignUp($input: SignUpRequest!) {
+    userSignUp(input: $input){
+        token
+        user {
+            ...UserModel
+        }
+        problem {
+            ... on EmailAlreadyUsedProblem{
+                message
+            }
+        }
+    }
+}
