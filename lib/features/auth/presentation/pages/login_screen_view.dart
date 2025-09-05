@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
@@ -66,6 +68,9 @@ class _LoginScreenViewState extends State<LoginScreenView> {
             serverErrorMessage = state.message;
           });
           _keyForm.currentState?.validate();
+        }
+        if (state is AuthSuccess) {
+          context.goNamed(RouteConstans.main);
         }
       },
       builder: (context, state) {
@@ -134,7 +139,11 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                 right: 16,
                 child: Column(
                   children: [
-                    CustimRichText(text: 'No account?', buttonText: 'Register'),
+                    CustimRichText(
+                      text: 'No account?',
+                      buttonText: 'Register',
+                      routeConstans: RouteConstans.register,
+                    ),
                     SizedBox(height: 20),
                     CustomButton(
                       isLoading: state is AuthLoading,
@@ -149,7 +158,6 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                                   ),
                                 );
                               }
-                              setState(() {});
                             }
                           : null,
                     ),
