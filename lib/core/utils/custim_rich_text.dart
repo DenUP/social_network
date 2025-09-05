@@ -1,16 +1,17 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 
 class CustimRichText extends StatelessWidget {
   final String text;
   final String buttonText;
+  final String routeConstans;
   const CustimRichText({
     super.key,
     required this.text,
     required this.buttonText,
+    required this.routeConstans,
   });
 
   @override
@@ -31,7 +32,7 @@ class CustimRichText extends StatelessWidget {
               text: buttonText,
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  context.goNamed(RouteConstans.register);
+                  context.goNamed(routeConstans);
                 },
               style: textStyles.bodyMedium?.copyWith(
                 decoration: TextDecoration.underline,
