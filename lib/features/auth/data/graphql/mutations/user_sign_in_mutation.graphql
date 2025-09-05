@@ -1,0 +1,13 @@
+mutation UserSignIn($input: SignInRequest!) {
+  userSignIn(input: $input) {
+    token
+    user {
+     ...UserModel
+    }
+    problem {
+      ... on EmailOrPasswordIncorrectProblem {
+        message
+      }
+    }
+  }
+}
