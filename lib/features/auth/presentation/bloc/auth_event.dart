@@ -16,3 +16,17 @@ final class SignInEvent extends AuthEvent {
   @override
   List<Object> get props => [email, password];
 }
+
+final class SignUpEvent extends AuthEvent {
+  final String email;
+  final String password;
+  final String passwordConfirm;
+
+  const SignUpEvent({
+    required this.email,
+    required this.password,
+    required this.passwordConfirm,
+  });
+  @override
+  List<Object> get props => [email, password, passwordConfirm];
+}

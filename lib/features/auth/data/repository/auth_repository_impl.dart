@@ -32,4 +32,33 @@ class AuthRepositoryImpl implements AuthRepository {
       throw Exception(e);
     }
   }
+
+  @override
+  Future<User> signUp(
+    String email,
+    String password,
+    String passwordConfirm,
+  ) async {
+    try {
+      final res = await remoteDataSource.signUp(
+        email,
+        password,
+        passwordConfirm,
+      );
+      final token = res.token;
+      if (token != null) {
+        await localDataSource.clearToken();
+        await localDataSource.saveToken(token);
+      }
+      final user = res.user;
+      if (user != null) {
+        final userEntity = UserMapper().toUser(user);
+        return userEntity;
+      } else {
+        throw Exception('User == null');
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 }

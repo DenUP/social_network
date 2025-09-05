@@ -1,4 +1,4 @@
-String? validatorEmail(String? value,) {
+String? validatorEmail(String? value) {
   if (value == null || value.isEmpty) return 'Enter correct email';
   final pattern = r'^[^@]+@[^@]+\.[^@]+';
   if (!RegExp(pattern).hasMatch(value)) return 'Enter correct email';
@@ -20,7 +20,7 @@ String? validatorConfPassword({
     return 'Password must be at least 8 characters';
   }
   if (value != password) {
-    return 'Passwords don\'t match';
+    return 'Both passwords must match';
   }
   return null;
 }
