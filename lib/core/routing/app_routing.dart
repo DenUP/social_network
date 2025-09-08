@@ -1,5 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/utils/loader/loader_screen.dart';
+import 'package:share_your_tales/dependecy_injection.dart';
+import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/login_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_success.dart';
@@ -9,7 +12,7 @@ import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
 
 final class AppRouting {
   static GoRouter get goRouter => GoRouter(
-    initialLocation: '/splash',
+    initialLocation: '/loader',
     routes: [
       GoRoute(
         name: RouteConstans.splash,
@@ -36,12 +39,25 @@ final class AppRouting {
       GoRoute(
         name: RouteConstans.registersuccess,
         path: '/registersuccess',
-        builder: (context, state) => RegisterSuccess(),
+        builder: (context, state) {
+          return RegisterSuccess();
+        },
       ),
       GoRoute(
         name: RouteConstans.main,
         path: '/main',
-        builder: (context, state) => MainScreen(),
+        builder: (context, state) {
+          final user = state.extra as User;
+
+          return MainScreen(user: user);
+        },
+      ),
+      GoRoute(
+        name: RouteConstans.loader,
+        path: '/loader',
+        builder: (context, state) {
+          return LoaderScreen(authRepository: getIt());
+        },
       ),
     ],
   );

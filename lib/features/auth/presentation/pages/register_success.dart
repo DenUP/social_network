@@ -42,7 +42,7 @@ class RegisterSuccess extends StatelessWidget {
             CustomButton(
               title: 'Continue',
               onTap: () {
-                context.goNamed(RouteConstans.main);
+                context.goNamed(RouteConstans.loader);
               },
               isLoading: false,
             ),
