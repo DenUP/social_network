@@ -2,6 +2,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/graphql_client.dart';
+import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_local_data_source_impl.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_remote_data_source_impl.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_repository_impl.dart';
@@ -23,11 +24,15 @@ Future<void> init() async {
   getIt.registerLazySingleton<GraphQLClient>(
     () => createGraphClient(token: token),
   );
+  getIt.registerLazySingleton(() => UserMapper());
 
   //repository
   getIt.registerLazySingleton<AuthRepository>(
-    () =>
-        AuthRepositoryImpl(remoteDataSource: getIt(), localDataSource: getIt()),
+    () => AuthRepositoryImpl(
+      remoteDataSource: getIt(),
+      localDataSource: getIt(),
+      userMapper: getIt(),
+    ),
   );
 
   // DataSource
