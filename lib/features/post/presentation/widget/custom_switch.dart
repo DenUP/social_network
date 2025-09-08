@@ -30,6 +30,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
   }
 
   Widget _buildButton(String text, int index) {
+    final lightTheme = Theme.of(context).brightness == Brightness.light;
     final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
     final isSelected = _selectedIndex == index;
@@ -40,7 +41,9 @@ class _CustomSwitchState extends State<CustomSwitch> {
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
             color: isSelected
-                ? colorStyle.primaryInitial
+                ? lightTheme
+                      ? colorStyle.primaryInitial
+                      : colorStyle.iconAccent
                 : colorStyle.bgSeconday,
             borderRadius: index == 0
                 ? BorderRadius.only(
@@ -57,7 +60,9 @@ class _CustomSwitchState extends State<CustomSwitch> {
               text,
               style: textStyles.labelLarge?.copyWith(
                 color: isSelected
-                    ? colorStyle.bgPrimary
+                    ? lightTheme
+                          ? colorStyle.textOnColor
+                          : colorStyle.bgPrimary
                     : colorStyle.textPrimary,
               ),
             ),
