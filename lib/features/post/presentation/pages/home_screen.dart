@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
@@ -260,7 +261,11 @@ class HomeScreen extends StatelessWidget {
                                             ),
                                             SizedBox(width: 16),
                                             InkWell(
-                                              onTap: () {},
+                                              onTap: () {
+                                                SharePlus.instance.share(
+                                                  ShareParams(text: post.title),
+                                                );
+                                              },
                                               child: SvgPicture.asset(
                                                 'assets/icons/share_off.svg',
                                                 colorFilter: ColorFilter.mode(
