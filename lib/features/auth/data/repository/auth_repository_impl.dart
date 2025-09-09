@@ -85,4 +85,10 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> saveToken(String token) async =>
       await localDataSource.saveToken(token);
+
+  @override
+  Future<void> signOut() async {
+    await localDataSource.clearUser();
+    await localDataSource.clearToken();
+  }
 }
