@@ -1,0 +1,178 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
+import 'package:share_your_tales/dependecy_injection.dart';
+import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
+
+class DrawerMenu extends StatelessWidget {
+  final User user;
+  final GlobalKey<ScaffoldState> scaffoldKey;
+  const DrawerMenu({super.key, required this.user, required this.scaffoldKey});
+
+  @override
+  Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    final colorStyle = Theme.of(context).appColors;
+    final textStyles = Theme.of(context).textTheme;
+    final lightTheme = Theme.of(context).brightness == Brightness.light;
+
+    return Drawer(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(32, 80, 32, 40),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                user.avatarUrl != null && user.avatarUrl!.isNotEmpty
+                    ? ClipOval(
+                        child: Image.network(
+                          user.avatarUrl!,
+                          width: 80,
+                          height: 80,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: 80,
+                              height: 80,
+                              color: colorStyle.bgTertiary,
+                              alignment: Alignment.center,
+                              child: SvgPicture.asset(
+                                width: 75,
+                                height: 75,
+                                'assets/icons/user.svg',
+                                colorFilter: ColorFilter.mode(
+                                  lightTheme
+                                      ? colorStyle.iconSecondary
+                                      : colorStyle.iconPrimary,
+                                  BlendMode.srcATop,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      )
+                    : ClipOval(
+                        child: Container(
+                          width: 80,
+                          height: 80,
+                          color: colorStyle.bgTertiary,
+                          alignment: Alignment.center,
+                          child: SvgPicture.asset(
+                            width: 75,
+                            height: 75,
+                            'assets/icons/user.svg',
+                            colorFilter: ColorFilter.mode(
+                              lightTheme
+                                  ? colorStyle.iconSecondary
+                                  : colorStyle.iconPrimary,
+                              BlendMode.srcATop,
+                            ),
+                          ),
+                        ),
+                      ),
+                SizedBox(height: 12),
+                Text(
+                  "${user.firstName == '' ? 'First' : user.firstName} ${user.lastName == '' ? 'Last' : user.lastName}",
+                  style: textStyles.headlineSmall?.copyWith(
+                    color: colorStyle.textPrimary,
+                  ),
+                ),
+                SizedBox(height: 60),
+
+                InkWell(
+                  onTap: () {},
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/icons/user24x24.svg',
+                        width: 24,
+                        height: 24,
+                        colorFilter: ColorFilter.mode(
+                          colorStyle.textPrimary,
+                          BlendMode.srcATop,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Text(
+                        'Profile',
+                        style: textStyles.labelLarge?.copyWith(
+                          color: colorStyle.textButtonInitial,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 32),
+                InkWell(
+                  onTap: () async {
+                    await getIt.get<AuthRepository>().signOut();
+                    context.pushReplacementNamed(RouteConstans.loader);
+                  },
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/icons/arrow-right-on-rectangle.svg',
+                        width: 24,
+                        height: 24,
+                        colorFilter: ColorFilter.mode(
+                          colorStyle.textPrimary,
+                          BlendMode.srcATop,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Text(
+                        'Exit',
+                        style: textStyles.labelLarge?.copyWith(
+                          color: colorStyle.textButtonInitial,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            InkWell(
+              onTap: () {
+                themeProvider.toggleTheme();
+                scaffoldKey.currentState?.openEndDrawer();
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  SvgPicture.asset(
+                    lightTheme
+                        ? 'assets/icons/sun.svg'
+                        : "assets/icons/moon.svg",
+                    width: 24,
+                    height: 24,
+                    colorFilter: ColorFilter.mode(
+                      colorStyle.textPrimary,
+                      BlendMode.srcATop,
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Text(
+                    lightTheme ? 'Light theme' : 'Night theme',
+                    style: textStyles.labelLarge?.copyWith(
+                      color: colorStyle.textButtonInitial,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

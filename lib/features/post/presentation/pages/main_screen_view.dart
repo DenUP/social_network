@@ -4,6 +4,7 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
+import 'package:share_your_tales/features/post/presentation/widget/drawer_menu.dart';
 
 class MainScreenView extends StatefulWidget {
   final User user;
@@ -15,6 +16,7 @@ class MainScreenView extends StatefulWidget {
 
 class _MainScreenViewState extends State<MainScreenView> {
   int _selectedIndex = 0;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   final List<Widget> _screens = [
     const HomeScreen(),
@@ -37,17 +39,22 @@ class _MainScreenViewState extends State<MainScreenView> {
     final lightTheme = Theme.of(context).brightness == Brightness.light;
 
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: DrawerMenu(user: widget.user, scaffoldKey: _scaffoldKey),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         centerTitle: false,
         title: Text(
           'Hello ${widget.user.firstName}!',
-          style: TextTheme.of(context).displayMedium,
+          style: textStyles.displayMedium,
         ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: IconButton(
-              onPressed: () {},
+              onPressed: () {
+                _scaffoldKey.currentState?.openDrawer();
+              },
               icon:
                   widget.user.avatarUrl != null &&
                       widget.user.avatarUrl!.isNotEmpty
