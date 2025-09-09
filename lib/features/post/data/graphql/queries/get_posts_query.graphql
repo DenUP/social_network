@@ -1,0 +1,12 @@
+query GetPosts($input: FindPostsRequest!) {
+  posts(input: $input) {
+    data {
+      ...PostModel
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
