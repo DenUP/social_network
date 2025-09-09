@@ -133,25 +133,31 @@ class HomeScreen extends StatelessWidget {
                                               17,
                                             ),
                                           ),
-                                          child: Image.network(
-                                            post.mediaUrl,
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                                  return Container(
-                                                    width: MediaQuery.of(
-                                                      context,
-                                                    ).size.width,
-                                                    height: 226,
-                                                    decoration: BoxDecoration(
-                                                      color: colorForContainer,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            17,
-                                                          ),
-                                                    ),
-                                                  );
-                                                },
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              17,
+                                            ),
+                                            child: Image.network(
+                                              post.mediaUrl,
+                                              fit: BoxFit.cover,
+                                              errorBuilder:
+                                                  (context, error, stackTrace) {
+                                                    return Container(
+                                                      width: MediaQuery.of(
+                                                        context,
+                                                      ).size.width,
+                                                      height: 226,
+                                                      decoration: BoxDecoration(
+                                                        color:
+                                                            colorForContainer,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              17,
+                                                            ),
+                                                      ),
+                                                    );
+                                                  },
+                                            ),
                                           ),
                                         ),
                                         SizedBox(height: 20),
