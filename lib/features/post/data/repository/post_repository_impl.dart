@@ -1,0 +1,30 @@
+import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
+import 'package:share_your_tales/features/post/domain/entity/post.dart';
+import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
+import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
+import 'package:share_your_tales/features/post/domain/repository/post_repository.dart';
+
+class PostRepositoryImpl implements PostRepository {
+  final PostRemoteDataSource remoteDataSource;
+  final PostMapper postMapper;
+
+  PostRepositoryImpl({
+    required this.remoteDataSource,
+    required this.postMapper,
+  });
+  @override
+  Future<Post> getPost(String id) async {
+    final post = await remoteDataSource.getPost(id);
+    return postMapper.toEntity(post);
+  }
+
+  @override
+  Future<PostsPage> getPosts(
+    Enum$PostFilterType type,
+    String? afterCursor,
+  ) async {
+    final post = await remoteDataSource.getPosts(type, afterCursor);
+    return postMapper.fromPosts(post);
+  }
+}

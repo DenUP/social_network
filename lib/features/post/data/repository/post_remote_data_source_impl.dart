@@ -1,12 +1,16 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:graphql/client.dart';
+import 'package:share_your_tales/core/error/failure.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
 
 class PostRemoteDataSourceImpl implements PostRemoteDataSource {
   final GraphQLClient client;
+  final FlutterSecureStorage secureStorage;
 
-  PostRemoteDataSourceImpl({required this.client});
+  PostRemoteDataSourceImpl({required this.client, required this.secureStorage});
   @override
   Future<Query$GetPost> getPost(String id) async {
     final variable = Variables$Query$GetPost(
@@ -29,6 +33,44 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
     if (data == null) throw Exception('Empty data');
 
     final response = Query$GetPost.fromJson(data);
+    return response;
+  }
+
+  @override
+  Future<Query$GetPosts> getPosts(
+    Enum$PostFilterType type,
+    String? afterCursor,
+  ) async {
+    final variable = Variables$Query$GetPosts(
+      input: Input$FindPostsRequest(
+        limit: 10,
+        type: type,
+        afterCursor: afterCursor,
+      ),
+    );
+
+    final options = QueryOptions(
+      document: documentNodeQueryGetPosts,
+      variables: variable.toJson(),
+      fetchPolicy: FetchPolicy.networkOnly,
+    );
+    final result = await client.query(options);
+
+    if (result.hasException) {
+      final unauthenticated = result.exception!.graphqlErrors.any(
+        (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
+      );
+      if (unauthenticated) {
+        secureStorage.deleteAll();
+      }
+
+      throw result.exception!;
+    }
+
+    final data = result.data;
+    if (data == null) throw Exception('Empty data');
+
+    final response = Query$GetPosts.fromJson(data);
     return response;
   }
 }
