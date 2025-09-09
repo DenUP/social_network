@@ -1,6 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:graphql/client.dart';
-import 'package:share_your_tales/core/error/failure.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';

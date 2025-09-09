@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:share_your_tales/core/routing/app_routing.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
 import 'package:share_your_tales/dependecy_injection.dart';
 
 Future<void> main() async {
@@ -14,13 +16,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: 'Share you tales',
-      theme: createLightTheme(),
-      darkTheme: createDarkTheme(),
-      themeMode: ThemeMode.system,
-      routerConfig: AppRouting.goRouter,
+    return ChangeNotifierProvider(
+      create: (context) => ThemeProvider(),
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) {
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            title: 'Share you tales',
+            theme: createLightTheme(),
+            darkTheme: createDarkTheme(),
+            themeMode: themeProvider.themeMode,
+            routerConfig: AppRouting.goRouter,
+          );
+        },
+      ),
     );
   }
 }
