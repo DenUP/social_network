@@ -9,6 +9,11 @@ import 'package:share_your_tales/features/auth/data/repository/auth_repository_i
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_remote_data_source.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
+import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
+import 'package:share_your_tales/features/post/data/repository/post_remote_data_source_impl.dart';
+import 'package:share_your_tales/features/post/data/repository/post_repository_impl.dart';
+import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
+import 'package:share_your_tales/features/post/domain/repository/post_repository.dart';
 
 final getIt = GetIt.instance;
 
@@ -18,13 +23,13 @@ Future<void> init() async {
   getIt.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(secureStorage: getIt()),
   );
-  final token = await getIt<AuthLocalDataSource>().getToken();
   // Plugin
 
   getIt.registerLazySingleton<GraphQLClient>(
-    () => createGraphClient(token: token),
+    () => createGraphClient(storage: getIt()),
   );
   getIt.registerLazySingleton(() => UserMapper());
+  getIt.registerLazySingleton(() => PostMapper());
 
   //repository
   getIt.registerLazySingleton<AuthRepository>(
@@ -34,9 +39,15 @@ Future<void> init() async {
       userMapper: getIt(),
     ),
   );
+  getIt.registerLazySingleton<PostRepository>(
+    () => PostRepositoryImpl(remoteDataSource: getIt(), postMapper: getIt()),
+  );
 
   // DataSource
   getIt.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(client: getIt()),
+  );
+  getIt.registerLazySingleton<PostRemoteDataSource>(
+    () => PostRemoteDataSourceImpl(client: getIt(), secureStorage: getIt()),
   );
 }
