@@ -1,6 +1,8 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/mutations/post_dislike_mutations.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/mutations/post_like_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
@@ -71,5 +73,69 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
 
     final response = Query$GetPosts.fromJson(data);
     return response;
+  }
+
+  @override
+  Future<Mutation$PostLike> likePost(String id) async {
+    final variable = Variables$Mutation$PostLike(
+      input: Input$PostIdRequest(id: id),
+    );
+
+    final options = MutationOptions(
+      document: documentNodeMutationPostLike,
+      variables: variable.toJson(),
+      fetchPolicy: FetchPolicy.networkOnly,
+    );
+
+    final result = await client.mutate(options);
+
+    if (result.hasException) {
+      final unauthenticated = result.exception!.graphqlErrors.any(
+        (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
+      );
+      if (unauthenticated) {
+        secureStorage.deleteAll();
+      }
+
+      throw result.exception!;
+    }
+    final data = result.data;
+    if (data == null) {
+      throw Exception('Data == null');
+    }
+
+    return Mutation$PostLike.fromJson(data);
+  }
+
+  @override
+  Future<Mutation$PostUnlike> unlikePost(String id) async {
+    final variable = Variables$Mutation$PostUnlike(
+      input: Input$PostIdRequest(id: id),
+    );
+
+    final options = MutationOptions(
+      document: documentNodeMutationPostUnlike,
+      variables: variable.toJson(),
+      fetchPolicy: FetchPolicy.networkOnly,
+    );
+
+    final result = await client.mutate(options);
+
+    if (result.hasException) {
+      final unauthenticated = result.exception!.graphqlErrors.any(
+        (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
+      );
+      if (unauthenticated) {
+        secureStorage.deleteAll();
+      }
+
+      throw result.exception!;
+    }
+    final data = result.data;
+    if (data == null) {
+      throw Exception('Data == null');
+    }
+
+    return Mutation$PostUnlike.fromJson(data);
   }
 }

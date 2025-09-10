@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:share_your_tales/core/graphql/fragments/user_fragments.graphql.dart';
-import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {

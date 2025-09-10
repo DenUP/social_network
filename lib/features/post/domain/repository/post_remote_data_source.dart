@@ -1,4 +1,6 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/mutations/post_dislike_mutations.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/mutations/post_like_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';
 
@@ -8,4 +10,6 @@ abstract class PostRemoteDataSource {
     Enum$PostFilterType type,
     String? afterCursor,
   );
+  Future<Mutation$PostLike> likePost(String id);
+  Future<Mutation$PostUnlike> unlikePost(String id);
 }

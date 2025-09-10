@@ -16,7 +16,7 @@ class PostRepositoryImpl implements PostRepository {
   @override
   Future<Post> getPost(String id) async {
     final post = await remoteDataSource.getPost(id);
-    return postMapper.toEntity(post);
+    return postMapper.toEntity(post.post);
   }
 
   @override
@@ -26,5 +26,17 @@ class PostRepositoryImpl implements PostRepository {
   ) async {
     final post = await remoteDataSource.getPosts(type, afterCursor);
     return postMapper.fromPosts(post);
+  }
+
+  @override
+  Future<Post> likePost(String id) async {
+    final post = await remoteDataSource.likePost(id);
+    return postMapper.toEntity(post.postLike);
+  }
+
+  @override
+  Future<Post> unlikePost(String id) async {
+    final post = await remoteDataSource.unlikePost(id);
+    return postMapper.toEntity(post.postUnlike);
   }
 }
