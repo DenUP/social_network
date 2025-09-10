@@ -1,12 +1,11 @@
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
-import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/fragments/post_fragments.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
 
 class PostMapper {
-  Post toEntity(Query$GetPost model) {
-    final post = model.post;
+  Post toEntity(Fragment$PostModel post) {
     return Post(
       id: post.id,
       title: post.title,
