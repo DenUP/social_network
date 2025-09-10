@@ -1,0 +1,5 @@
+mutation PostUnlike($input: PostIdRequest!){
+ postUnlike(input: $input){
+    ...PostModel
+ }
+}
