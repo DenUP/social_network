@@ -13,6 +13,8 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
   PostListBloc({required this.postRepository}) : super(PostListInitial()) {
     on<PostListEvent>((event, emit) {});
     on<PostListLoadedEvent>(_onLoadedEvent);
+    on<PostLikeEvent>(_onLikePostEvent);
+    on<PostUnLikeEvent>(_onUnlikePostEvent);
   }
 
   Future<void> _onLoadedEvent(
@@ -54,6 +56,54 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
       emit(PostListError(message: e.toString()));
     } finally {
       _isLoadingMore = false;
+    }
+  }
+
+  Future<void> _onLikePostEvent(
+    PostLikeEvent event,
+    Emitter<PostListState> emit,
+  ) async {
+    _updatePostLikeInUi(event.id);
+    try {
+      await postRepository.likePost(event.id);
+    } catch (e) {
+      emit(PostListError(message: e.toString()));
+    }
+  }
+
+  Future<void> _onUnlikePostEvent(
+    PostUnLikeEvent event,
+    Emitter<PostListState> emit,
+  ) async {
+    _updatePostLikeInUi(event.id);
+    try {
+      await postRepository.unlikePost(event.id);
+    } catch (e) {
+      emit(PostListError(message: e.toString()));
+    }
+  }
+
+  Future<void> _updatePostLikeInUi(String postId) async {
+    if (state is PostListSuccess) {
+      final currentState = state as PostListSuccess;
+      final updatePost = currentState.posts.map((post) {
+        if (post.id == postId) {
+          return post.copyWith(
+            isLiked: !post.isLiked,
+            likesCount: post.isLiked
+                ? post.likesCount - 1
+                : post.likesCount + 1,
+          );
+        }
+        return post;
+      }).toList();
+      emit(
+        PostListSuccess(
+          posts: updatePost,
+          afterCursor: currentState.afterCursor,
+          isLoadingMore: currentState.isLoadingMore,
+        ),
+      );
     }
   }
 }

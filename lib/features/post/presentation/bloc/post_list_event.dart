@@ -15,3 +15,19 @@ final class PostListLoadedEvent extends PostListEvent {
   @override
   List<Object> get props => [type];
 }
+
+final class PostLikeEvent extends PostListEvent {
+  final String id;
+
+  const PostLikeEvent({required this.id});
+  @override
+  List<Object> get props => [id];
+}
+
+final class PostUnLikeEvent extends PostListEvent {
+  final String id;
+
+  const PostUnLikeEvent({required this.id});
+  @override
+  List<Object> get props => [id];
+}
