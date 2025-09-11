@@ -10,6 +10,7 @@ class CustomTextField extends StatefulWidget {
   final bool? isObscureText;
   final TextEditingController controller;
   final String? Function(String?)? validator;
+  final TextInputType keyboardType;
 
   const CustomTextField({
     super.key,
@@ -18,6 +19,7 @@ class CustomTextField extends StatefulWidget {
     required this.controller,
     this.isObscureText,
     this.validator,
+    this.keyboardType = TextInputType.text,
   });
 
   @override
@@ -36,6 +38,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
     super.initState();
 
     focusNode.addListener(() {
+      if (focusNode.hasFocus) {
+        setState(() {
+          _currentState = TextFieldState.initial;
+        });
+      }
       if (!focusNode.hasFocus) {
         final result = widget.validator?.call(widget.controller.text);
         setState(() {
@@ -77,6 +84,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ),
         ),
         TextFormField(
+          keyboardType: widget.keyboardType,
           focusNode: focusNode,
           controller: widget.controller,
           obscureText: _isObcureText,
