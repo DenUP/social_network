@@ -1,0 +1,272 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/utils/custom_avatar.dart';
+import 'package:share_your_tales/core/utils/custom_radio_button.dart';
+import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:share_your_tales/features/profile/presentation/widgets/show_data_picker.dart';
+import 'package:share_your_tales/features/profile/presentation/widgets/show_dialog_avatar.dart';
+
+class ProfileScreenView extends StatefulWidget {
+  const ProfileScreenView({super.key});
+
+  @override
+  State<ProfileScreenView> createState() => _ProfileScreenViewState();
+}
+
+class _ProfileScreenViewState extends State<ProfileScreenView> {
+  final _keyForm = GlobalKey<FormState>();
+  int? _selectValue;
+
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _surNameController = TextEditingController();
+  final _bDatController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _countryController = TextEditingController();
+
+  void _updateController(User user) {
+    _firstNameController.text = user.firstName ?? '';
+    _lastNameController.text = user.lastName ?? '';
+    _surNameController.text = user.middleName ?? '';
+    _bDatController.text = user.birthDate ?? '';
+    _emailController.text = user.email;
+    _phoneController.text = user.phone ?? '';
+    _countryController.text = user.country ?? '';
+    user.gender == 'Male' ? _selectValue == 1 : _selectValue == 2;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final colorStyle = Theme.of(context).appColors;
+    final textStyles = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: SvgPicture.asset(
+            'assets/icons/arrow-left.svg',
+            colorFilter: ColorFilter.mode(
+              colorStyle.iconPrimary,
+              BlendMode.srcATop,
+            ),
+          ),
+        ),
+        centerTitle: true,
+        title: Text(
+          'Profile',
+          style: textStyles.headlineLarge?.copyWith(
+            color: colorStyle.textPrimary,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {},
+            child: Text(
+              'Done',
+              style: textStyles.bodyMedium?.copyWith(
+                decoration: TextDecoration.underline,
+                color: colorStyle.textButtonAccentInitial,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: BlocConsumer<ProfileBloc, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileSuccess) {
+            _updateController(state.user);
+          }
+        },
+        builder: (context, state) {
+          return state is ProfileSuccess
+              ? SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        // Значение взяты из макета figma (Вокруг аватарки)
+                        padding: const EdgeInsets.fromLTRB(107, 12, 107, 32),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            InkWell(
+                              borderRadius: BorderRadius.circular(16),
+                              onTap: () {
+                                return showDialogAvatar(context);
+                              },
+                              child: Stack(
+                                children: [
+                                  CustomAvatar(
+                                    avatarUrl: state.user.avatarUrl,
+                                    radius: 80,
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    right: 0,
+                                    child: CircleAvatar(
+                                      radius: 20,
+                                      backgroundColor: lightTheme
+                                          ? colorStyle.primaryInitial
+                                          : colorStyle.secondaryPressed,
+                                      child: SvgPicture.asset(
+                                        colorFilter: ColorFilter.mode(
+                                          lightTheme
+                                              ? Colors.white
+                                              : Colors.black,
+                                          BlendMode.srcATop,
+                                        ),
+                                        'assets/icons/camera.svg',
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Personal info',
+                              style: textStyles.bodyLarge?.copyWith(
+                                color: colorStyle.textPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'First name',
+                              hintText: 'Enter your first name',
+                              controller: _firstNameController,
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'Last name',
+                              hintText: 'Enter your last name',
+                              controller: _lastNameController,
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'Surname',
+                              hintText: 'Enter your surname',
+                              controller: _surNameController,
+                            ),
+                            SizedBox(height: 32),
+
+                            // Gender
+                            Text(
+                              'Gender',
+                              style: textStyles.bodyLarge?.copyWith(
+                                color: colorStyle.textPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 16),
+                            RadioGroup<int>(
+                              groupValue: _selectValue,
+                              onChanged: (value) {
+                                setState(() {
+                                  _selectValue = value;
+                                });
+                              },
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  CustomRadioButton(
+                                    title: 'Male',
+                                    value: 1,
+                                    onTap: () =>
+                                        setState(() => _selectValue = 1),
+                                  ),
+                                  CustomRadioButton(
+                                    title: 'Female',
+                                    value: 2,
+                                    onTap: () =>
+                                        setState(() => _selectValue = 2),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 32),
+                            Text(
+                              'Date of birth',
+                              style: textStyles.bodyLarge?.copyWith(
+                                color: colorStyle.textPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            InkWell(
+                              onTap: () async {
+                                final pickedDate = await showDataPicker(
+                                  context,
+                                );
+                                if (pickedDate != null) {
+                                  _bDatController.text =
+                                      "${pickedDate.day.toString().padLeft(2, '0')}/"
+                                      "${pickedDate.month.toString().padLeft(2, '0')}/"
+                                      "${pickedDate.year}";
+                                }
+                              },
+                              child: AbsorbPointer(
+                                // блокирует ввод текста руками
+                                child: CustomTextField(
+                                  title: 'B-day',
+                                  hintText: 'Enter B-day',
+                                  controller: _bDatController,
+                                ),
+                              ),
+                            ),
+                            // Account info
+                            SizedBox(height: 32),
+                            Text(
+                              'Account info',
+                              style: textStyles.bodyLarge?.copyWith(
+                                color: colorStyle.textPrimary,
+                              ),
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'E-mail',
+                              hintText: 'Enter your e-mail',
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'Phone number',
+                              hintText: 'Enter your phone',
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
+                            ),
+                            SizedBox(height: 16),
+                            CustomTextField(
+                              title: 'Country',
+                              hintText: 'Enter your country',
+                              controller: _countryController,
+                              keyboardType: TextInputType.streetAddress,
+                            ),
+                            // footer
+                            SizedBox(height: 50),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox();
+        },
+      ),
+    );
+  }
+}
