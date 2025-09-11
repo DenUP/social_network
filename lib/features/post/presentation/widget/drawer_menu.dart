@@ -88,7 +88,9 @@ class DrawerMenu extends StatelessWidget {
                 SizedBox(height: 60),
 
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(RouteConstans.profile);
+                  },
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
                     children: [

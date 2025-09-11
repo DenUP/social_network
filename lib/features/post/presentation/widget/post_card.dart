@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
 
@@ -97,52 +98,9 @@ class PostCard extends StatelessWidget {
                   Row(
                     children: [
                       // Avatar
-                      ClipOval(
-                        child:
-                            post.author.avatarUrl != null &&
-                                post.author.avatarUrl!.isNotEmpty
-                            ? Image.network(
-                                post.author.avatarUrl!,
-                                width: 40,
-                                height: 40,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    width: 40,
-                                    height: 40,
-                                    color: colorStyle.bgTertiary,
-                                    alignment: Alignment.center,
-                                    child: SvgPicture.asset(
-                                      width: 35,
-                                      height: 35,
-                                      'assets/icons/user.svg',
-                                      colorFilter: ColorFilter.mode(
-                                        lightTheme
-                                            ? colorStyle.iconSecondary
-                                            : colorStyle.iconPrimary,
-                                        BlendMode.srcATop,
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                            : Container(
-                                width: 40,
-                                height: 40,
-                                color: colorStyle.bgTertiary,
-                                alignment: Alignment.center,
-                                child: SvgPicture.asset(
-                                  width: 35,
-                                  height: 35,
-                                  'assets/icons/user.svg',
-                                  colorFilter: ColorFilter.mode(
-                                    lightTheme
-                                        ? colorStyle.iconSecondary
-                                        : colorStyle.iconPrimary,
-                                    BlendMode.srcATop,
-                                  ),
-                                ),
-                              ),
+                      CustomAvatar(
+                        avatarUrl: post.author.avatarUrl,
+                        radius: 13,
                       ),
 
                       SizedBox(width: 7),
