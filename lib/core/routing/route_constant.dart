@@ -6,4 +6,5 @@ abstract class RouteConstans {
   static const registersuccess = 'registersuccess';
   static const main = 'main';
   static const loader = 'loader';
+  static const profile = 'profile';
 }

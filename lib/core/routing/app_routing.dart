@@ -7,12 +7,13 @@ import 'package:share_your_tales/features/auth/presentation/pages/login_screen.d
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_success.dart';
 import 'package:share_your_tales/features/post/presentation/pages/main_screen.dart';
+import 'package:share_your_tales/features/profile/presentation/pages/profile_screen.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
 import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
 
 final class AppRouting {
   static GoRouter get goRouter => GoRouter(
-    initialLocation: '/loader',
+    initialLocation: '/profile',
     routes: [
       GoRoute(
         name: RouteConstans.splash,
@@ -57,6 +58,13 @@ final class AppRouting {
         path: '/loader',
         builder: (context, state) {
           return LoaderScreen(authRepository: getIt());
+        },
+      ),
+      GoRoute(
+        name: RouteConstans.profile,
+        path: '/profile',
+        builder: (context, state) {
+          return ProfileScreen();
         },
       ),
     ],
