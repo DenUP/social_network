@@ -1,14 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:image_picker/image_picker.dart';
 
-void showDialogAvatar(BuildContext context) {
+Future<String?> showDialogAvatar(BuildContext context) {
   final colorStyle = Theme.of(context).appColors;
   final textStyles = Theme.of(context).textTheme;
-
   final lightTheme = Theme.of(context).brightness == Brightness.light;
+  final picker = ImagePicker();
 
-  showCupertinoModalPopup(
+  return showCupertinoModalPopup(
     context: context,
     builder: (context) {
       return CupertinoTheme(
@@ -19,7 +21,18 @@ void showDialogAvatar(BuildContext context) {
         child: CupertinoActionSheet(
           actions: [
             CupertinoActionSheetAction(
-              onPressed: () {},
+              onPressed: () async {
+                final pickedFile = await picker.pickImage(
+                  source: ImageSource.camera,
+                );
+                if (pickedFile != null) {
+                  final cropped = await _showCropDialog(
+                    context,
+                    pickedFile.path,
+                  );
+                  Navigator.pop(context, cropped);
+                }
+              },
               child: Text(
                 'Take a photo',
                 style: textStyles.bodyMedium?.copyWith(
@@ -28,7 +41,18 @@ void showDialogAvatar(BuildContext context) {
               ),
             ),
             CupertinoActionSheetAction(
-              onPressed: () {},
+              onPressed: () async {
+                final pickedFile = await picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (pickedFile != null) {
+                  final cropped = await _showCropDialog(
+                    context,
+                    pickedFile.path,
+                  );
+                  Navigator.pop(context, cropped);
+                }
+              },
               child: Text(
                 'Choose from the library',
                 style: textStyles.bodyMedium?.copyWith(
@@ -37,7 +61,9 @@ void showDialogAvatar(BuildContext context) {
               ),
             ),
             CupertinoActionSheetAction(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pop(context, 'Delete');
+              },
               child: Text(
                 'Delete photo',
                 style: textStyles.bodyMedium?.copyWith(
@@ -61,4 +87,24 @@ void showDialogAvatar(BuildContext context) {
       );
     },
   );
+}
+
+// Функция для отображения диалога с обрезкой
+Future<String?> _showCropDialog(BuildContext context, String imagePath) async {
+  try {
+    // Показываем модальный экран с кроппером
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imagePath,
+      aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1), // Квадрат
+      compressQuality: 80,
+      maxWidth: 500,
+      maxHeight: 500,
+    );
+
+    if (croppedFile != null) {
+      return croppedFile.path;
+    }
+  } catch (e) {
+    print("Ошибка при обрезке: $e");
+  }
 }
