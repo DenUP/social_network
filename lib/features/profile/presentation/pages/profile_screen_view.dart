@@ -7,6 +7,7 @@ import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_radio_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:share_your_tales/features/profile/presentation/widgets/show_data_picker.dart';
 import 'package:share_your_tales/features/profile/presentation/widgets/show_dialog_avatar.dart';
@@ -29,6 +30,7 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _countryController = TextEditingController();
+  String? urlPhoto;
 
   void _updateController(User user) {
     _firstNameController.text = user.firstName ?? '';
@@ -39,6 +41,7 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
     _phoneController.text = user.phone ?? '';
     _countryController.text = user.country ?? '';
     user.gender == 'Male' ? _selectValue == 1 : _selectValue == 2;
+    urlPhoto == user.avatarUrl;
   }
 
   @override
@@ -69,7 +72,9 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
         ),
         actions: [
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              if (_keyForm.currentState!.validate()) {}
+            },
             child: Text(
               'Done',
               style: textStyles.bodyMedium?.copyWith(
@@ -100,13 +105,23 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                           children: [
                             InkWell(
                               borderRadius: BorderRadius.circular(16),
-                              onTap: () {
-                                return showDialogAvatar(context);
+                              onTap: () async {
+                                final pathPhoto = await showDialogAvatar(
+                                  context,
+                                );
+                                setState(() {
+                                  if (pathPhoto == 'Delete') {
+                                    urlPhoto = null;
+                                  } else if (pathPhoto != null &&
+                                      pathPhoto.isNotEmpty) {
+                                    urlPhoto = pathPhoto;
+                                  }
+                                });
                               },
                               child: Stack(
                                 children: [
                                   CustomAvatar(
-                                    avatarUrl: state.user.avatarUrl,
+                                    localAvatar: urlPhoto,
                                     radius: 80,
                                   ),
                                   Positioned(
@@ -136,129 +151,136 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Personal info',
-                              style: textStyles.bodyLarge?.copyWith(
-                                color: colorStyle.textPrimary,
-                              ),
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'First name',
-                              hintText: 'Enter your first name',
-                              controller: _firstNameController,
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'Last name',
-                              hintText: 'Enter your last name',
-                              controller: _lastNameController,
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'Surname',
-                              hintText: 'Enter your surname',
-                              controller: _surNameController,
-                            ),
-                            SizedBox(height: 32),
-
-                            // Gender
-                            Text(
-                              'Gender',
-                              style: textStyles.bodyLarge?.copyWith(
-                                color: colorStyle.textPrimary,
-                              ),
-                            ),
-                            SizedBox(height: 16),
-                            RadioGroup<int>(
-                              groupValue: _selectValue,
-                              onChanged: (value) {
-                                setState(() {
-                                  _selectValue = value;
-                                });
-                              },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CustomRadioButton(
-                                    title: 'Male',
-                                    value: 1,
-                                    onTap: () =>
-                                        setState(() => _selectValue = 1),
-                                  ),
-                                  CustomRadioButton(
-                                    title: 'Female',
-                                    value: 2,
-                                    onTap: () =>
-                                        setState(() => _selectValue = 2),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 32),
-                            Text(
-                              'Date of birth',
-                              style: textStyles.bodyLarge?.copyWith(
-                                color: colorStyle.textPrimary,
-                              ),
-                            ),
-                            SizedBox(height: 10),
-                            InkWell(
-                              onTap: () async {
-                                final pickedDate = await showDataPicker(
-                                  context,
-                                );
-                                if (pickedDate != null) {
-                                  _bDatController.text =
-                                      "${pickedDate.day.toString().padLeft(2, '0')}/"
-                                      "${pickedDate.month.toString().padLeft(2, '0')}/"
-                                      "${pickedDate.year}";
-                                }
-                              },
-                              child: AbsorbPointer(
-                                // блокирует ввод текста руками
-                                child: CustomTextField(
-                                  title: 'B-day',
-                                  hintText: 'Enter B-day',
-                                  controller: _bDatController,
+                        child: Form(
+                          autovalidateMode: AutovalidateMode.onUnfocus,
+                          key: _keyForm,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Personal info',
+                                style: textStyles.bodyLarge?.copyWith(
+                                  color: colorStyle.textPrimary,
                                 ),
                               ),
-                            ),
-                            // Account info
-                            SizedBox(height: 32),
-                            Text(
-                              'Account info',
-                              style: textStyles.bodyLarge?.copyWith(
-                                color: colorStyle.textPrimary,
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'First name',
+                                hintText: 'Enter your first name',
+                                controller: _firstNameController,
                               ),
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'E-mail',
-                              hintText: 'Enter your e-mail',
-                              controller: _emailController,
-                              keyboardType: TextInputType.emailAddress,
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'Phone number',
-                              hintText: 'Enter your phone',
-                              controller: _phoneController,
-                              keyboardType: TextInputType.phone,
-                            ),
-                            SizedBox(height: 16),
-                            CustomTextField(
-                              title: 'Country',
-                              hintText: 'Enter your country',
-                              controller: _countryController,
-                              keyboardType: TextInputType.streetAddress,
-                            ),
-                            // footer
-                            SizedBox(height: 50),
-                          ],
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'Last name',
+                                hintText: 'Enter your last name',
+                                controller: _lastNameController,
+                              ),
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'Surname',
+                                hintText: 'Enter your surname',
+                                controller: _surNameController,
+                              ),
+                              SizedBox(height: 32),
+
+                              // Gender
+                              Text(
+                                'Gender',
+                                style: textStyles.bodyLarge?.copyWith(
+                                  color: colorStyle.textPrimary,
+                                ),
+                              ),
+                              SizedBox(height: 16),
+                              RadioGroup<int>(
+                                groupValue: _selectValue,
+                                onChanged: (value) {
+                                  setState(() {
+                                    _selectValue = value;
+                                  });
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomRadioButton(
+                                      title: 'Male',
+                                      value: 1,
+                                      onTap: () =>
+                                          setState(() => _selectValue = 1),
+                                    ),
+                                    CustomRadioButton(
+                                      title: 'Female',
+                                      value: 2,
+                                      onTap: () =>
+                                          setState(() => _selectValue = 2),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 32),
+                              Text(
+                                'Date of birth',
+                                style: textStyles.bodyLarge?.copyWith(
+                                  color: colorStyle.textPrimary,
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              InkWell(
+                                onTap: () async {
+                                  final pickedDate = await showDataPicker(
+                                    context,
+                                  );
+                                  if (pickedDate != null) {
+                                    _bDatController.text =
+                                        "${pickedDate.day.toString().padLeft(2, '0')}/"
+                                        "${pickedDate.month.toString().padLeft(2, '0')}/"
+                                        "${pickedDate.year}";
+                                  }
+                                },
+                                child: AbsorbPointer(
+                                  // блокирует ввод текста руками
+                                  child: CustomTextField(
+                                    title: 'B-day',
+                                    hintText: 'Enter B-day',
+                                    controller: _bDatController,
+                                  ),
+                                ),
+                              ),
+                              // Account info
+                              SizedBox(height: 32),
+                              Text(
+                                'Account info',
+                                style: textStyles.bodyLarge?.copyWith(
+                                  color: colorStyle.textPrimary,
+                                ),
+                              ),
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'E-mail',
+                                hintText: 'Enter your e-mail',
+                                controller: _emailController,
+                                keyboardType: TextInputType.emailAddress,
+                                validator: (value) {
+                                  return validatorEmail(value);
+                                },
+                              ),
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'Phone number',
+                                hintText: 'Enter your phone',
+                                controller: _phoneController,
+                                keyboardType: TextInputType.phone,
+                              ),
+                              SizedBox(height: 16),
+                              CustomTextField(
+                                title: 'Country',
+                                hintText: 'Enter your country',
+                                controller: _countryController,
+                                keyboardType: TextInputType.streetAddress,
+                              ),
+                              // footer
+                              SizedBox(height: 50),
+                            ],
+                          ),
                         ),
                       ),
                     ],

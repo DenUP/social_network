@@ -15,8 +15,10 @@ import 'package:share_your_tales/features/post/data/repository/post_repository_i
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_repository.dart';
 import 'package:share_your_tales/features/profile/data/repository/profile_local_data_source_impl.dart';
+import 'package:share_your_tales/features/profile/data/repository/profile_remote_data_source_impl.dart';
 import 'package:share_your_tales/features/profile/data/repository/profile_repository_impl.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_local_data_source.dart';
+import 'package:share_your_tales/features/profile/domain/repository/profile_remote_data_source.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_repository.dart';
 
 final getIt = GetIt.instance;
@@ -47,7 +49,11 @@ Future<void> init() async {
     () => PostRepositoryImpl(remoteDataSource: getIt(), postMapper: getIt()),
   );
   getIt.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(userMapper: getIt(), localDataSource: getIt()),
+    () => ProfileRepositoryImpl(
+      userMapper: getIt(),
+      localDataSource: getIt(),
+      remoteDataSource: getIt(),
+    ),
   );
 
   // DataSource
@@ -59,5 +65,8 @@ Future<void> init() async {
   );
   getIt.registerLazySingleton<ProfileLocalDataSource>(
     () => ProfileLocalDataSourceImpl(secureStorage: getIt()),
+  );
+  getIt.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(client: getIt()),
   );
 }
