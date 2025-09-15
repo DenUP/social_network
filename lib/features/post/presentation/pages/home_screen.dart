@@ -19,7 +19,6 @@ class HomeScreen extends StatelessWidget {
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
-          print(state);
           context.pushReplacement(RouteConstans.loader);
         }
       },

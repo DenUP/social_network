@@ -18,6 +18,11 @@ class ProfileLocalDataSourceImpl implements ProfileLocalDataSource {
   }
 
   @override
+  Future<void> delUser() async {
+    await secureStorage.delete(key: _userKey);
+  }
+
+  @override
   Future<void> saveUser(Fragment$UserModel user) async {
     final jsonUser = jsonEncode(user.toJson());
     await secureStorage.write(key: _userKey, value: jsonUser);
