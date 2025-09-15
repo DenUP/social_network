@@ -13,7 +13,7 @@ import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
 
 final class AppRouting {
   static GoRouter get goRouter => GoRouter(
-    initialLocation: '/profile',
+    initialLocation: '/loader',
     routes: [
       GoRoute(
         name: RouteConstans.splash,
