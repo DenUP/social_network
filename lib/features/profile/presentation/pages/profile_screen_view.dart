@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_radio_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:share_your_tales/features/profile/presentation/widgets/show_data_picker.dart';
@@ -40,8 +42,12 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
     _emailController.text = user.email;
     _phoneController.text = user.phone ?? '';
     _countryController.text = user.country ?? '';
-    user.gender == 'Male' ? _selectValue == 1 : _selectValue == 2;
-    urlPhoto == user.avatarUrl;
+    user.gender == 'MALE'
+        ? _selectValue = 1
+        : user.gender == 'FEMALE'
+        ? _selectValue = 2
+        : _selectValue = null;
+    urlPhoto = user.avatarUrl;
   }
 
   @override
@@ -73,7 +79,21 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
         actions: [
           TextButton(
             onPressed: () {
-              if (_keyForm.currentState!.validate()) {}
+              if (_keyForm.currentState!.validate()) {
+                context.read<ProfileBloc>().add(
+                  ProfileEditUserEvent(
+                    email: _emailController.text,
+                    firstName: _firstNameController.text,
+                    lastName: _lastNameController.text,
+                    middleName: _surNameController.text,
+                    phone: _phoneController.text,
+                    avatarUrl: urlPhoto,
+                    birthDate: _bDatController.text,
+                    country: _countryController.text,
+                    gender: _selectValue.toString(),
+                  ),
+                );
+              }
             },
             child: Text(
               'Done',
@@ -92,6 +112,8 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
           }
         },
         builder: (context, state) {
+          print(state);
+
           return state is ProfileSuccess
               ? SingleChildScrollView(
                   child: Column(
@@ -231,9 +253,9 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                                   );
                                   if (pickedDate != null) {
                                     _bDatController.text =
-                                        "${pickedDate.day.toString().padLeft(2, '0')}/"
-                                        "${pickedDate.month.toString().padLeft(2, '0')}/"
-                                        "${pickedDate.year}";
+                                        "${pickedDate.year}-"
+                                        "${pickedDate.month.toString().padLeft(2, '0')}-"
+                                        "${pickedDate.day.toString().padLeft(2, '0')}";
                                   }
                                 },
                                 child: AbsorbPointer(
@@ -269,6 +291,9 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                                 hintText: 'Enter your phone',
                                 controller: _phoneController,
                                 keyboardType: TextInputType.phone,
+                                validator: (value) {
+                                  return validatorPhone(value);
+                                },
                               ),
                               SizedBox(height: 16),
                               CustomTextField(
@@ -286,6 +311,8 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                     ],
                   ),
                 )
+              : state is ProfileError
+              ? Center(child: Text(state.error))
               : SizedBox();
         },
       ),

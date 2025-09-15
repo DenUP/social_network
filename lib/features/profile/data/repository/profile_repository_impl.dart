@@ -1,3 +1,4 @@
+import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_local_data_source.dart';
@@ -39,7 +40,34 @@ class ProfileRepositoryImpl implements ProfileRepository {
     String? country,
     String? gender,
   }) async {
-    // TODO: implement editProfile
-    throw UnimplementedError();
+    Enum$GenderType? genderResponse;
+    if (gender == '1') {
+      genderResponse = Enum$GenderType.MALE;
+    } else if (gender == '2') {
+      genderResponse = Enum$GenderType.FEMALE;
+    } else {
+      genderResponse = null;
+    }
+    final user = await remoteDataSource.userEditProfile(
+      email: email,
+      firstName: (firstName == null || firstName.isEmpty) ? null : firstName,
+      lastName: (lastName == null || lastName.isEmpty) ? null : lastName,
+      middleName: (middleName == null || middleName.isEmpty)
+          ? null
+          : middleName,
+      phone: (phone == null || phone.isEmpty) ? null : phone,
+      avatarUrl: (avatarUrl == null || avatarUrl.isEmpty) ? null : avatarUrl,
+      birthDate: (birthDate == null || birthDate.isEmpty) ? null : birthDate,
+      country: (country == null || country.isEmpty) ? null : country,
+      gender: genderResponse,
+    );
+    final result = user.user;
+    if (result != null) {
+      await localDataSource.delUser();
+      await localDataSource.saveUser(result);
+      return userMapper.toUser(result);
+    } else {
+      throw Exception(user.problem);
+    }
   }
 }

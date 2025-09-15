@@ -11,6 +11,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ProfileBloc({required this.profileRepository}) : super(ProfileInitial()) {
     on<ProfileEvent>((event, emit) {});
     on<ProfileGetUserEvent>(_onGetUser);
+    on<ProfileEditUserEvent>(_onEditUser);
   }
 
   Future<void> _onGetUser(
@@ -24,6 +25,28 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       } else {
         emit(ProfileSuccess(user: user));
       }
+    } catch (e) {
+      emit(ProfileError(error: e.toString()));
+    }
+  }
+
+  Future<void> _onEditUser(
+    ProfileEditUserEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final user = await profileRepository.editProfile(
+        email: event.email,
+        firstName: event.firstName,
+        lastName: event.lastName,
+        middleName: event.middleName,
+        phone: event.phone,
+        avatarUrl: event.avatarUrl,
+        birthDate: event.birthDate,
+        country: event.country,
+        gender: event.gender,
+      );
+      emit(ProfileSuccess(user: user));
     } catch (e) {
       emit(ProfileError(error: e.toString()));
     }
