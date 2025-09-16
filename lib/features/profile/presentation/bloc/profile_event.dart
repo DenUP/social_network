@@ -15,17 +15,21 @@ final class ProfileEditUserEvent extends ProfileEvent {
   final String? lastName;
   final String? middleName;
   final String? phone;
+  final File? avatarFile;
   final String? avatarUrl;
+  final bool deleteAvatar;
   final String? birthDate;
   final String? country;
   final String? gender;
 
   const ProfileEditUserEvent({
     required this.email,
+    required this.deleteAvatar,
     this.firstName,
     this.lastName,
     this.middleName,
     this.phone,
+    this.avatarFile,
     this.avatarUrl,
     this.birthDate,
     this.country,
@@ -39,6 +43,8 @@ final class ProfileEditUserEvent extends ProfileEvent {
     lastName,
     middleName,
     phone,
+    avatarFile,
+    deleteAvatar,
     avatarUrl,
     birthDate,
     country,

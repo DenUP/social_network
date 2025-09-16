@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 
 abstract class ProfileRepository {
@@ -14,4 +16,6 @@ abstract class ProfileRepository {
     String? country,
     String? gender,
   });
+  Future<String> uploadAvatar(File file);
+  Future<void> delImageUrl(String fileName);
 }

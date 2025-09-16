@@ -1,14 +1,14 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_radio_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
-import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:share_your_tales/features/profile/presentation/widgets/show_data_picker.dart';
@@ -32,7 +32,10 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _countryController = TextEditingController();
+  String? entityUrlPhoto;
   String? urlPhoto;
+  File? avatarFile;
+  bool deleteAvatar = false;
 
   void _updateController(User user) {
     _firstNameController.text = user.firstName ?? '';
@@ -47,7 +50,10 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
         : user.gender == 'FEMALE'
         ? _selectValue = 2
         : _selectValue = null;
+
     urlPhoto = user.avatarUrl;
+    entityUrlPhoto = user.avatarUrl;
+    avatarFile = null;
   }
 
   @override
@@ -87,7 +93,9 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                     lastName: _lastNameController.text,
                     middleName: _surNameController.text,
                     phone: _phoneController.text,
-                    avatarUrl: urlPhoto,
+                    avatarUrl: entityUrlPhoto,
+                    avatarFile: avatarFile,
+                    deleteAvatar: deleteAvatar,
                     birthDate: _bDatController.text,
                     country: _countryController.text,
                     gender: _selectValue.toString(),
@@ -112,8 +120,6 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
           }
         },
         builder: (context, state) {
-          print(state);
-
           return state is ProfileSuccess
               ? SingleChildScrollView(
                   child: Column(
@@ -133,17 +139,22 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
                                 );
                                 setState(() {
                                   if (pathPhoto == 'Delete') {
+                                    deleteAvatar = true;
                                     urlPhoto = null;
+                                    avatarFile = null;
                                   } else if (pathPhoto != null &&
                                       pathPhoto.isNotEmpty) {
+                                    deleteAvatar = false;
                                     urlPhoto = pathPhoto;
+                                    avatarFile = File(pathPhoto);
                                   }
                                 });
                               },
                               child: Stack(
                                 children: [
                                   CustomAvatar(
-                                    localAvatar: urlPhoto,
+                                    localAvatar: avatarFile?.path,
+                                    avatarUrl: urlPhoto,
                                     radius: 80,
                                   ),
                                   Positioned(

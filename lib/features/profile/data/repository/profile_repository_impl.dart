@@ -1,6 +1,10 @@
+import 'dart:io';
+import 'package:path/path.dart' as path;
+
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_local_data_source.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_remote_data_source.dart';
 import 'package:share_your_tales/features/profile/domain/repository/profile_repository.dart';
@@ -9,11 +13,13 @@ class ProfileRepositoryImpl implements ProfileRepository {
   final ProfileLocalDataSource localDataSource;
   final ProfileRemoteDataSource remoteDataSource;
   final UserMapper userMapper;
+  final AuthLocalDataSource authLocalDataSource;
 
   ProfileRepositoryImpl({
     required this.userMapper,
     required this.localDataSource,
     required this.remoteDataSource,
+    required this.authLocalDataSource,
   });
   @override
   Future<User?> getUser() async {
@@ -69,5 +75,33 @@ class ProfileRepositoryImpl implements ProfileRepository {
     } else {
       throw Exception(user.problem);
     }
+  }
+
+  @override
+  Future<String> uploadAvatar(File file) async {
+    final token = await authLocalDataSource.getToken();
+    if (token == null) {
+      throw Exception('Token is nullable');
+    }
+    final fileName = path.basename(file.path);
+    final getImageUrl = await remoteDataSource.getImageUrl(token, fileName);
+
+    final uri = Uri.parse(getImageUrl);
+    final fileUrl = uri.replace(query: '').toString();
+    await remoteDataSource.uploadFileToS3(getImageUrl, file);
+    return fileUrl;
+  }
+
+  @override
+  Future<void> delImageUrl(String fileName) async {
+    print("delImageUrl -  $fileName");
+    final token = await authLocalDataSource.getToken();
+    if (token == null) {
+      throw Exception('Token is nullable');
+    }
+    final uri = Uri.parse(fileName);
+    final fileKey = uri.path.substring(1);
+    print('fileKey - $fileKey');
+    await remoteDataSource.delImageUrl(token, fileKey);
   }
 }
