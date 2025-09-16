@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:graphql/client.dart';
@@ -25,6 +26,17 @@ final getIt = GetIt.instance;
 
 Future<void> init() async {
   getIt.registerLazySingleton(() => FlutterSecureStorage());
+
+  getIt.registerLazySingleton<Dio>(
+    () => Dio(
+      BaseOptions(
+        baseUrl: 'https://internship-social-media.purrweb.net',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 15),
+      ),
+    ),
+  );
+
   // Local Data Source
   getIt.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(secureStorage: getIt()),
@@ -53,6 +65,7 @@ Future<void> init() async {
       userMapper: getIt(),
       localDataSource: getIt(),
       remoteDataSource: getIt(),
+      authLocalDataSource: getIt()
     ),
   );
 
@@ -67,6 +80,6 @@ Future<void> init() async {
     () => ProfileLocalDataSourceImpl(secureStorage: getIt()),
   );
   getIt.registerLazySingleton<ProfileRemoteDataSource>(
-    () => ProfileRemoteDataSourceImpl(client: getIt()),
+    () => ProfileRemoteDataSourceImpl(client: getIt(), dio: getIt()),
   );
 }
