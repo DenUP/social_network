@@ -39,4 +39,10 @@ class PostRepositoryImpl implements PostRepository {
     final post = await remoteDataSource.unlikePost(id);
     return postMapper.toEntity(post.postUnlike);
   }
+
+  @override
+  Future<PostsPage> getFavouritePosts(String? afterCursor) async {
+    final post = await remoteDataSource.getFavouritePosts(afterCursor);
+    return postMapper.fromFavoritePosts(post);
+  }
 }
