@@ -15,6 +15,49 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     on<PostListLoadedEvent>(_onLoadedEvent);
     on<PostLikeEvent>(_onLikePostEvent);
     on<PostUnLikeEvent>(_onUnlikePostEvent);
+    on<FavoriteListLoadedEvent>(_onLoadedFavoriteEvent);
+  }
+
+  Future<void> _onLoadedFavoriteEvent(
+    FavoriteListLoadedEvent event,
+    Emitter<PostListState> emit,
+  ) async {
+    try {
+      if (event.afterCursor == null) {
+        emit(PostListLoading());
+      } else {
+        if (_isLoadingMore) return;
+        _isLoadingMore = true;
+      }
+      if (state is PostListSuccess) {
+        final post = state as PostListSuccess;
+        emit(
+          PostListSuccess(
+            posts: post.posts,
+            afterCursor: post.afterCursor,
+            isLoadingMore: true,
+          ),
+        );
+        await Future.delayed(Duration(milliseconds: 1500));
+      }
+      final post = await postRepository.getFavouritePosts(event.afterCursor);
+
+      final allPost = (state is PostListSuccess && event.afterCursor != null)
+          ? [...(state as PostListSuccess).posts, ...post.posts]
+          : post.posts;
+
+      emit(
+        PostListSuccess(
+          posts: allPost,
+          afterCursor: post.afterCursor,
+          isLoadingMore: false,
+        ),
+      );
+    } catch (e) {
+      emit(PostListError(message: e.toString()));
+    } finally {
+      _isLoadingMore = false;
+    }
   }
 
   Future<void> _onLoadedEvent(

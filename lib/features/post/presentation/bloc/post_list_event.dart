@@ -16,6 +16,15 @@ final class PostListLoadedEvent extends PostListEvent {
   List<Object> get props => [type];
 }
 
+final class FavoriteListLoadedEvent extends PostListEvent {
+  final String? afterCursor;
+
+  const FavoriteListLoadedEvent({required this.afterCursor});
+
+  @override
+  List<Object> get props => [?afterCursor];
+}
+
 final class PostLikeEvent extends PostListEvent {
   final String id;
 

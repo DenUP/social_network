@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
+import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
+import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
 import 'package:share_your_tales/features/post/presentation/widget/drawer_menu.dart';
 
@@ -20,7 +24,7 @@ class _MainScreenViewState extends State<MainScreenView> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    const HomeScreen(),
+    const FavoritesPostScreen(),
     const HomeScreen(),
     // const FavoritesPage(),
     // const MyPostsPage(),
@@ -30,6 +34,16 @@ class _MainScreenViewState extends State<MainScreenView> {
     setState(() {
       _selectedIndex = index;
     });
+    if (index == 0) {
+      context.read<PostListBloc>().add(
+        PostListLoadedEvent(type: Enum$PostFilterType.NEW, afterCursor: null),
+      );
+    }
+    if (index == 1) {
+      context.read<PostListBloc>().add(
+        FavoriteListLoadedEvent(afterCursor: null),
+      );
+    }
   }
 
   @override
@@ -45,7 +59,7 @@ class _MainScreenViewState extends State<MainScreenView> {
         automaticallyImplyLeading: false,
         centerTitle: false,
         title: Text(
-          'Hello ${widget.user.firstName}!',
+          _selectedIndex == 0 ? 'Hello ${widget.user.firstName}!' : 'Favorites',
           style: textStyles.displayMedium,
         ),
         actions: [
