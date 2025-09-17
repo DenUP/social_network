@@ -1,0 +1,12 @@
+query GetFavouritePosts($input: FindFavouritePostsRequest!) {
+  favouritePosts(input: $input) {
+    data {
+      ...PostModel
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
