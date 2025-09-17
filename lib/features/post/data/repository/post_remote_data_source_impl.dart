@@ -3,6 +3,7 @@ import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/mutations/post_dislike_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/mutations/post_like_mutations.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/queries/get_favourite_posts_query.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_post_query.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_posts_query.graphql.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
@@ -62,7 +63,7 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
         (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
       );
       if (unauthenticated) {
-        secureStorage.deleteAll();
+        throw result.exception!;
       }
 
       throw result.exception!;
@@ -103,7 +104,7 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
     if (data == null) {
       throw Exception('Data == null');
     }
-
+    print(data);
     return Mutation$PostLike.fromJson(data);
   }
 
@@ -137,5 +138,28 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
     }
 
     return Mutation$PostUnlike.fromJson(data);
+  }
+
+  @override
+  Future<Query$GetFavouritePosts> getFavouritePosts(String? afterCursor) async {
+    final variable = Variables$Query$GetFavouritePosts(
+      input: Input$FindFavouritePostsRequest(
+        limit: 10,
+        afterCursor: afterCursor,
+      ),
+    );
+
+    final options = QueryOptions(
+      document: documentNodeQueryGetFavouritePosts,
+      variables: variable.toJson(),
+      fetchPolicy: FetchPolicy.networkOnly,
+    );
+    final result = await client.query(options);
+
+    final data = result.data;
+    if (data == null) throw Exception('Empty data');
+
+    final response = Query$GetFavouritePosts.fromJson(data);
+    return response;
   }
 }
