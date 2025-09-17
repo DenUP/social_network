@@ -6,6 +6,7 @@ import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/login_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_success.dart';
+import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/main_screen.dart';
 import 'package:share_your_tales/features/profile/presentation/pages/profile_screen.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
@@ -15,6 +16,11 @@ final class AppRouting {
   static GoRouter get goRouter => GoRouter(
     initialLocation: '/loader',
     routes: [
+      GoRoute(
+        name: RouteConstans.root,
+        path: '/',
+        redirect: (context, state) => '/loader',
+      ),
       GoRoute(
         name: RouteConstans.splash,
         path: '/splash',
@@ -65,6 +71,13 @@ final class AppRouting {
         path: '/profile',
         builder: (context, state) {
           return ProfileScreen();
+        },
+      ),
+      GoRoute(
+        name: RouteConstans.favorite,
+        path: '/favorite',
+        builder: (context, state) {
+          return FavoritesPostScreen();
         },
       ),
     ],

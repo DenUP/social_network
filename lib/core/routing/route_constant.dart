@@ -1,4 +1,5 @@
 abstract class RouteConstans {
+  static const root = 'root';
   static const splash = 'splash';
   static const onboarding = 'onboarding';
   static const login = 'login';
@@ -7,4 +8,5 @@ abstract class RouteConstans {
   static const main = 'main';
   static const loader = 'loader';
   static const profile = 'profile';
+  static const favorite = 'favorite';
 }
