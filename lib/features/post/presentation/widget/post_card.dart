@@ -72,7 +72,6 @@ class PostCard extends StatelessWidget {
                     width: MediaQuery.of(context).size.width,
                     height: 226,
                     decoration: BoxDecoration(
-                      color: colorForContainer,
                       borderRadius: BorderRadius.circular(17),
                     ),
                     child: ClipRRect(
@@ -80,6 +79,12 @@ class PostCard extends StatelessWidget {
                       child: Image.network(
                         post.mediaUrl,
                         fit: BoxFit.cover,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        },
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
                             width: MediaQuery.of(context).size.width,

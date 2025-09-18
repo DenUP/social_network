@@ -26,7 +26,6 @@ class _MainScreenViewState extends State<MainScreenView> {
     const HomeScreen(),
     const FavoritesPostScreen(),
     const HomeScreen(),
-    // const FavoritesPage(),
     // const MyPostsPage(),
   ];
 
