@@ -63,6 +63,7 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
         (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
       );
       if (unauthenticated) {
+        secureStorage.deleteAll();
         throw result.exception!;
       }
 
@@ -97,8 +98,6 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
       if (unauthenticated) {
         secureStorage.deleteAll();
       }
-
-      throw result.exception!;
     }
     final data = result.data;
     if (data == null) {

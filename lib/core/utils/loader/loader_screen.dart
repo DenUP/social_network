@@ -22,13 +22,16 @@ class _LoaderScreenState extends State<LoaderScreen> {
     final token = await widget.authRepository.getToken();
     final user = await widget.authRepository.getUser();
     final isLoggedIn = token != null && user != null;
-    if (!mounted) return;
 
-    if (isLoggedIn) {
-      context.goNamed(RouteConstans.main, extra: user);
-    } else {
-      context.goNamed(RouteConstans.onboarding);
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      if (isLoggedIn) {
+        context.goNamed(RouteConstans.main, extra: user);
+      } else {
+        context.goNamed(RouteConstans.onboarding);
+      }
+    });
   }
 
   @override

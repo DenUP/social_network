@@ -17,11 +17,6 @@ final class AppRouting {
     initialLocation: '/loader',
     routes: [
       GoRoute(
-        name: RouteConstans.root,
-        path: '/',
-        redirect: (context, state) => '/loader',
-      ),
-      GoRoute(
         name: RouteConstans.splash,
         path: '/splash',
         builder: (context, state) => SplashScreen(),
