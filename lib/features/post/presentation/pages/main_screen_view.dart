@@ -8,6 +8,7 @@ import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
+import 'package:share_your_tales/features/post/presentation/pages/my_posts_screen.dart';
 import 'package:share_your_tales/features/post/presentation/widget/drawer_menu.dart';
 
 class MainScreenView extends StatefulWidget {
@@ -25,8 +26,7 @@ class _MainScreenViewState extends State<MainScreenView> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const FavoritesPostScreen(),
-    const HomeScreen(),
-    // const MyPostsPage(),
+    const MyPostsScreen(),
   ];
 
   void _onNavBarTap(int index) {
@@ -43,6 +43,9 @@ class _MainScreenViewState extends State<MainScreenView> {
         FavoriteListLoadedEvent(afterCursor: null),
       );
     }
+    if (index == 2) {
+      context.read<PostListBloc>().add(MyPostListEvenet(afterCursor: null));
+    }
   }
 
   @override
@@ -58,7 +61,11 @@ class _MainScreenViewState extends State<MainScreenView> {
         automaticallyImplyLeading: false,
         centerTitle: false,
         title: Text(
-          _selectedIndex == 0 ? 'Hello ${widget.user.firstName}!' : 'Favorites',
+          _selectedIndex == 0
+              ? 'Hello ${widget.user.firstName}!'
+              : _selectedIndex == 1
+              ? 'Favorites'
+              : 'My posts',
           style: textStyles.displayMedium,
         ),
         actions: [
