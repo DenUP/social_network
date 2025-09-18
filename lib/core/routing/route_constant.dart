@@ -9,4 +9,5 @@ abstract class RouteConstans {
   static const loader = 'loader';
   static const profile = 'profile';
   static const favorite = 'favorite';
+  static const mypost = 'mypost';
 }

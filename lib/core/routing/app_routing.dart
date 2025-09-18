@@ -8,6 +8,7 @@ import 'package:share_your_tales/features/auth/presentation/pages/register_scree
 import 'package:share_your_tales/features/auth/presentation/pages/register_success.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/main_screen.dart';
+import 'package:share_your_tales/features/post/presentation/pages/my_posts_screen.dart';
 import 'package:share_your_tales/features/profile/presentation/pages/profile_screen.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
 import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
@@ -74,6 +75,11 @@ final class AppRouting {
         builder: (context, state) {
           return FavoritesPostScreen();
         },
+      ),
+      GoRoute(
+        name: RouteConstans.mypost,
+        path: '/mypost',
+        builder: (context, state) => MyPostsScreen(),
       ),
     ],
   );
