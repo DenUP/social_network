@@ -6,6 +6,7 @@ abstract class PostRepository {
   Future<Post> getPost(String id);
   Future<PostsPage> getPosts(Enum$PostFilterType type, String? afterCursor);
   Future<PostsPage> getFavouritePosts(String? afterCursor);
+  Future<PostsPage> getMyPosts(String? afterCursor);
   Future<Post> likePost(String id);
   Future<Post> unlikePost(String id);
 }
