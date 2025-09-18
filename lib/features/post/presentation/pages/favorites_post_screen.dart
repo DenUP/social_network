@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_card.dart';
@@ -15,7 +17,9 @@ class FavoritesPostScreen extends StatelessWidget {
 
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
-        // TODO: implement listener
+        if (state is PostListError) {
+          context.goNamed(RouteConstans.loader);
+        }
       },
       builder: (context, state) {
         return Scaffold(
@@ -55,11 +59,6 @@ class FavoritesPostScreen extends StatelessWidget {
                                   ),
                                 );
                               }
-                              // return Center(
-                              //   child: Center(
-                              //     child: CircularProgressIndicator(),
-                              //   ),
-                              // );
                             }
 
                             final post = state.posts[index];
