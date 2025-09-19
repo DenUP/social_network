@@ -49,3 +49,11 @@ final class PostUnLikeEvent extends PostListEvent {
   @override
   List<Object> get props => [id];
 }
+
+final class PostDeleteEvent extends PostListEvent {
+  final String id;
+
+  const PostDeleteEvent({required this.id});
+  @override
+  List<Object> get props => [id];
+}

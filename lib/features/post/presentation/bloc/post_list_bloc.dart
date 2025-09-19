@@ -17,6 +17,21 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     on<PostUnLikeEvent>(_onUnlikePostEvent);
     on<FavoriteListLoadedEvent>(_onLoadedFavoriteEvent);
     on<MyPostListEvenet>(_onLoadedMyPostEvent);
+    on<PostDeleteEvent>(_onDeletePostEvent);
+  }
+  Future<void> _onDeletePostEvent(
+    PostDeleteEvent event,
+    Emitter<PostListState> emit,
+  ) async {
+    if (state is! PostListSuccess) return;
+    final currentState = state as PostListSuccess;
+
+    try {
+      await postRepository.deletePost(event.id);
+      add(MyPostListEvenet(afterCursor: currentState.afterCursor));
+    } catch (e) {
+      emit(PostListError(message: e.toString()));
+    }
   }
 
   Future<void> _onLoadedMyPostEvent(
