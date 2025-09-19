@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/features/post/data/graphql/mutations/post_delete_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/mutations/post_dislike_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/mutations/post_like_mutations.graphql.dart';
 import 'package:share_your_tales/features/post/data/graphql/queries/get_favourite_posts_query.graphql.dart';
@@ -104,7 +105,6 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
     if (data == null) {
       throw Exception('Data == null');
     }
-    print(data);
     return Mutation$PostLike.fromJson(data);
   }
 
@@ -180,5 +180,37 @@ class PostRemoteDataSourceImpl implements PostRemoteDataSource {
 
     final response = Query$GetMyPost.fromJson(data);
     return response;
+  }
+
+  @override
+  Future<Mutation$PostDelete> deletePost(String id) async {
+    final variable = Variables$Mutation$PostDelete(
+      input: Input$PostIdRequest(id: id),
+    );
+
+    final options = MutationOptions(
+      document: documentNodeMutationPostDelete,
+      variables: variable.toJson(),
+      fetchPolicy: FetchPolicy.networkOnly,
+    );
+
+    final result = await client.mutate(options);
+
+    if (result.hasException) {
+      final unauthenticated = result.exception!.graphqlErrors.any(
+        (e) => e.extensions?['code'] == 'UNAUTHENTICATED',
+      );
+      if (unauthenticated) {
+        secureStorage.deleteAll();
+      }
+
+      throw result.exception!;
+    }
+    final data = result.data;
+    if (data == null) {
+      throw Exception('Data == null');
+    }
+
+    return Mutation$PostDelete.fromJson(data);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
+import 'package:share_your_tales/features/post/domain/entity/post_delete.dart';
 import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_repository.dart';
@@ -50,5 +51,10 @@ class PostRepositoryImpl implements PostRepository {
   Future<PostsPage> getMyPosts(String? afterCursor) async {
     final post = await remoteDataSource.getMyPosts(afterCursor);
     return postMapper.fromMyPosts(post);
+  }
+
+  @override
+  Future<void> deletePost(String id) async {
+    await remoteDataSource.deletePost(id);
   }
 }
