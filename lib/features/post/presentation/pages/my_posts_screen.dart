@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_your_tales/core/routing/route_constant.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
@@ -63,20 +64,60 @@ class MyPostsScreen extends StatelessWidget {
 
                             final post = state.posts[index];
 
-                            return PostCard(
-                              state: state,
-                              post: post,
-                              onLikePressed: () {
-                                if (!post.isLiked) {
-                                  context.read<PostListBloc>().add(
-                                    PostLikeEvent(id: post.id),
-                                  );
-                                } else {
-                                  context.read<PostListBloc>().add(
-                                    PostUnLikeEvent(id: post.id),
-                                  );
-                                }
+                            return Dismissible(
+                              key: ValueKey(post.id),
+                              direction: DismissDirection.endToStart,
+                              onDismissed: (direction) {
+                                context.read<PostListBloc>().add(
+                                  PostDeleteEvent(id: post.id),
+                                );
                               },
+                              background: Container(
+                                alignment: Alignment.centerRight,
+                                padding: EdgeInsets.only(right: 24),
+                                color: colorStyle.negativeUniversal,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    SvgPicture.asset(
+                                      'assets/icons/trash.svg',
+                                      colorFilter: ColorFilter.mode(
+                                        lightTheme
+                                            ? colorStyle.textOnColor
+                                            : colorStyle.textPrimary,
+                                        BlendMode.srcATop,
+                                      ),
+                                      width: 32,
+                                      height: 32,
+                                    ),
+                                    SizedBox(height: 8),
+                                    Text(
+                                      'Delete',
+                                      style: textStyles.bodySmall?.copyWith(
+                                        color: lightTheme
+                                            ? colorStyle.textOnColor
+                                            : colorStyle.textPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              child: PostCard(
+                                state: state,
+                                post: post,
+                                onLikePressed: () {
+                                  if (!post.isLiked) {
+                                    context.read<PostListBloc>().add(
+                                      PostLikeEvent(id: post.id),
+                                    );
+                                  } else {
+                                    context.read<PostListBloc>().add(
+                                      PostUnLikeEvent(id: post.id),
+                                    );
+                                  }
+                                },
+                              ),
                             );
                           },
                         )
