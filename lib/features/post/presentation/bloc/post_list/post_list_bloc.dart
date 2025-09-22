@@ -18,7 +18,23 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     on<FavoriteListLoadedEvent>(_onLoadedFavoriteEvent);
     on<MyPostListEvenet>(_onLoadedMyPostEvent);
     on<PostDeleteEvent>(_onDeletePostEvent);
+    on<PostLoadedEvent>(_onLoadedPostEvent);
   }
+
+  Future<void> _onLoadedPostEvent(
+    PostLoadedEvent event,
+    Emitter<PostListState> emit,
+  ) async {
+    try {
+      emit(PostListLoading());
+
+      final post = await postRepository.getPost(event.id);
+      emit(DetailPostSuccess(post: post));
+    } catch (e) {
+      emit(PostListError(message: e.toString()));
+    }
+  }
+
   Future<void> _onDeletePostEvent(
     PostDeleteEvent event,
     Emitter<PostListState> emit,
@@ -164,7 +180,7 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     PostLikeEvent event,
     Emitter<PostListState> emit,
   ) async {
-    _updatePostLikeInUi(event.id);
+    _updatePostLikeInUi(event.id, emit);
     try {
       await postRepository.likePost(event.id);
     } catch (e) {
@@ -176,7 +192,7 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     PostUnLikeEvent event,
     Emitter<PostListState> emit,
   ) async {
-    _updatePostLikeInUi(event.id);
+    _updatePostLikeInUi(event.id, emit);
     try {
       await postRepository.unlikePost(event.id);
     } catch (e) {
@@ -184,7 +200,10 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     }
   }
 
-  Future<void> _updatePostLikeInUi(String postId) async {
+  Future<void> _updatePostLikeInUi(
+    String postId,
+    Emitter<PostListState> emit,
+  ) async {
     if (state is PostListSuccess) {
       final currentState = state as PostListSuccess;
       final updatePost = currentState.posts.map((post) {

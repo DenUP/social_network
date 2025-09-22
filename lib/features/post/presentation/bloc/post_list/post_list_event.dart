@@ -16,6 +16,15 @@ final class PostListLoadedEvent extends PostListEvent {
   List<Object> get props => [type];
 }
 
+final class PostLoadedEvent extends PostListEvent {
+  final String id;
+
+  PostLoadedEvent({required this.id});
+
+  @override
+  List<Object> get props => [id];
+}
+
 final class FavoriteListLoadedEvent extends PostListEvent {
   final String? afterCursor;
 

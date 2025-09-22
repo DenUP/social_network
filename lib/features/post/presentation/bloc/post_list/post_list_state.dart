@@ -26,6 +26,15 @@ final class PostListSuccess extends PostListState {
   List<Object> get props => [posts, isLoadingMore];
 }
 
+final class DetailPostSuccess extends PostListState {
+  final Post post;
+
+  DetailPostSuccess({required this.post});
+
+  @override
+  List<Object> get props => [post];
+}
+
 final class PostListError extends PostListState {
   final String message;
 
