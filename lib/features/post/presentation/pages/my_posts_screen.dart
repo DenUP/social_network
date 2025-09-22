@@ -20,7 +20,7 @@ class MyPostsScreen extends StatelessWidget {
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
-          context.router.push(LoaderRoute());
+          context.router.replace(LoaderRoute());
         }
       },
       builder: (context, state) {

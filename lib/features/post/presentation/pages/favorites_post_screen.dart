@@ -19,7 +19,7 @@ class FavoritesPostScreen extends StatelessWidget {
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
-          context.router.push(LoaderRoute());
+          context.router.replace(LoaderRoute());
         }
       },
       builder: (context, state) {
@@ -81,7 +81,6 @@ class FavoritesPostScreen extends StatelessWidget {
                                   context.read<PostListBloc>().add(
                                     PostUnLikeEvent(id: post.id),
                                   );
-                                  
                                 }
                               },
                             );
