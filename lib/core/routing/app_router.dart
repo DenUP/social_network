@@ -14,7 +14,6 @@ import 'package:share_your_tales/features/post/presentation/pages/main_screen.da
 import 'package:share_your_tales/features/post/presentation/pages/main_screen_view.dart';
 import 'package:share_your_tales/features/post/presentation/pages/my_posts_screen.dart';
 import 'package:share_your_tales/features/profile/presentation/pages/profile_screen.dart';
-import 'package:share_your_tales/features/profile/presentation/pages/profile_screen_view.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
 import 'package:share_your_tales/features/splash/pages/splash_screen.dart';
 import 'package:share_your_tales/core/utils/loader/loader_screen.dart';

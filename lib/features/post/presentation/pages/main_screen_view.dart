@@ -5,16 +5,16 @@ import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
-import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/my_posts_screen.dart';
 import 'package:share_your_tales/features/post/presentation/widget/drawer_menu.dart';
+import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
+
 @RoutePage()
 class MainScreenView extends StatefulWidget {
-  final User user;
-  const MainScreenView({super.key, required this.user});
+  const MainScreenView({super.key,});
 
   @override
   State<MainScreenView> createState() => _MainScreenViewState();
@@ -55,38 +55,47 @@ class _MainScreenViewState extends State<MainScreenView> {
     final textStyles = Theme.of(context).textTheme;
     final lightTheme = Theme.of(context).brightness == Brightness.light;
 
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: DrawerMenu(user: widget.user, scaffoldKey: _scaffoldKey),
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        centerTitle: false,
-        title: Text(
-          _selectedIndex == 0
-              ? 'Hello ${widget.user.firstName}!'
-              : _selectedIndex == 1
-              ? 'Favorites'
-              : 'My posts',
-          style: textStyles.displayMedium,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: IconButton(
-              onPressed: () {
-                _scaffoldKey.currentState?.openDrawer();
-              },
-              icon: CustomAvatar(avatarUrl: widget.user.avatarUrl, radius: 32),
-            ),
-          ),
-        ],
-      ),
-      body: _screens[_selectedIndex],
+    return BlocBuilder<ProfileBloc, ProfileState>(
+      builder: (context, state) {
+        return state is ProfileSuccess
+            ? Scaffold(
+                key: _scaffoldKey,
+                drawer: DrawerMenu(user: state.user, scaffoldKey: _scaffoldKey),
+                appBar: AppBar(
+                  automaticallyImplyLeading: false,
+                  centerTitle: false,
+                  title: Text(
+                    _selectedIndex == 0
+                        ? 'Hello ${state.user.firstName}!'
+                        : _selectedIndex == 1
+                        ? 'Favorites'
+                        : 'My posts',
+                    style: textStyles.displayMedium,
+                  ),
+                  actions: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: IconButton(
+                        onPressed: () {
+                          _scaffoldKey.currentState?.openDrawer();
+                        },
+                        icon: CustomAvatar(
+                          avatarUrl: state.user.avatarUrl,
+                          radius: 32,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                body: _screens[_selectedIndex],
 
-      bottomNavigationBar: CustomBottomNavbar(
-        currentIndex: _selectedIndex,
-        onTap: _onNavBarTap,
-      ),
+                bottomNavigationBar: CustomBottomNavbar(
+                  currentIndex: _selectedIndex,
+                  onTap: _onNavBarTap,
+                ),
+              )
+            : SizedBox();
+      },
     );
   }
 }

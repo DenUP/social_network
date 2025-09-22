@@ -94,11 +94,8 @@ class _DrawerMenuState extends State<DrawerMenu> {
                 SizedBox(height: 60),
 
                 InkWell(
-                  onTap: () async {
-                    final res = await context.router.push<User>(ProfileRoute());
-                    if (res != null) {
-                      setState(() {});
-                    }
+                  onTap: () {
+                    context.router.push(ProfileRoute());
                     widget.scaffoldKey.currentState?.closeDrawer();
                   },
                   child: Row(

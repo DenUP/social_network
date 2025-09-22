@@ -9,8 +9,7 @@ import 'package:share_your_tales/features/post/presentation/pages/main_screen_vi
 
 @RoutePage()
 class MainScreen extends StatelessWidget {
-  final User user;
-  const MainScreen({super.key, required this.user});
+  const MainScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +18,7 @@ class MainScreen extends StatelessWidget {
         ..add(
           PostListLoadedEvent(type: Enum$PostFilterType.NEW, afterCursor: null),
         ),
-      child: MainScreenView(user: user),
+      child: MainScreenView(),
     );
   }
 }

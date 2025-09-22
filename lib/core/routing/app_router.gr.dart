@@ -154,90 +154,34 @@ class LoginRouteView extends PageRouteInfo<void> {
 
 /// generated route for
 /// [MainScreen]
-class MainRoute extends PageRouteInfo<MainRouteArgs> {
-  MainRoute({Key? key, required User user, List<PageRouteInfo>? children})
-    : super(
-        MainRoute.name,
-        args: MainRouteArgs(key: key, user: user),
-        initialChildren: children,
-      );
+class MainRoute extends PageRouteInfo<void> {
+  const MainRoute({List<PageRouteInfo>? children})
+    : super(MainRoute.name, initialChildren: children);
 
   static const String name = 'MainRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<MainRouteArgs>();
-      return MainScreen(key: args.key, user: args.user);
+      return const MainScreen();
     },
   );
 }
 
-class MainRouteArgs {
-  const MainRouteArgs({this.key, required this.user});
-
-  final Key? key;
-
-  final User user;
-
-  @override
-  String toString() {
-    return 'MainRouteArgs{key: $key, user: $user}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! MainRouteArgs) return false;
-    return key == other.key && user == other.user;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ user.hashCode;
-}
-
 /// generated route for
 /// [MainScreenView]
-class MainRouteView extends PageRouteInfo<MainRouteViewArgs> {
-  MainRouteView({Key? key, required User user, List<PageRouteInfo>? children})
-    : super(
-        MainRouteView.name,
-        args: MainRouteViewArgs(key: key, user: user),
-        initialChildren: children,
-      );
+class MainRouteView extends PageRouteInfo<void> {
+  const MainRouteView({List<PageRouteInfo>? children})
+    : super(MainRouteView.name, initialChildren: children);
 
   static const String name = 'MainRouteView';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<MainRouteViewArgs>();
-      return MainScreenView(key: args.key, user: args.user);
+      return const MainScreenView();
     },
   );
-}
-
-class MainRouteViewArgs {
-  const MainRouteViewArgs({this.key, required this.user});
-
-  final Key? key;
-
-  final User user;
-
-  @override
-  String toString() {
-    return 'MainRouteViewArgs{key: $key, user: $user}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! MainRouteViewArgs) return false;
-    return key == other.key && user == other.user;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ user.hashCode;
 }
 
 /// generated route for
@@ -284,22 +228,6 @@ class ProfileRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const ProfileScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [ProfileScreenView]
-class ProfileRouteView extends PageRouteInfo<void> {
-  const ProfileRouteView({List<PageRouteInfo>? children})
-    : super(ProfileRouteView.name, initialChildren: children);
-
-  static const String name = 'ProfileRouteView';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const ProfileScreenView();
     },
   );
 }

@@ -29,7 +29,7 @@ class _LoaderScreenState extends State<LoaderScreen> {
 
     if (!mounted) return;
     if (isLoggedIn) {
-      context.router.replace(MainRoute(user: user));
+      context.router.replace(MainRoute());
     } else {
       context.router.replace(OnboardingRoute());
     }

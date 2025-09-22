@@ -71,7 +71,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.router.push(MainRoute(user: state.user));
+          context.router.push(MainRoute());
         }
       },
       builder: (context, state) {
