@@ -11,11 +11,12 @@ final class ProfileInitial extends ProfileState {}
 
 final class ProfileSuccess extends ProfileState {
   final User user;
+  final bool hasChanges;
 
-  const ProfileSuccess({required this.user});
+  const ProfileSuccess({required this.user, this.hasChanges = false});
 
   @override
-  List<Object> get props => [user];
+  List<Object> get props => [user, hasChanges];
 }
 
 final class ProfileError extends ProfileState {

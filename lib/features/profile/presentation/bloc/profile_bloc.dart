@@ -14,6 +14,32 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<ProfileEvent>((event, emit) {});
     on<ProfileGetUserEvent>(_onGetUser);
     on<ProfileEditUserEvent>(_onEditUser);
+    on<ProfileChangedEvent>(_onProfileChanged);
+  }
+
+  void _onProfileChanged(
+    ProfileChangedEvent event,
+    Emitter<ProfileState> emit,
+  ) {
+    if (state is! ProfileSuccess) return;
+
+    final currentUser = (state as ProfileSuccess).user;
+
+    final hasChanges =
+        event.firstName != (currentUser.firstName ?? '') ||
+        event.lastName != (currentUser.lastName ?? '') ||
+        event.middleName != (currentUser.middleName ?? '') ||
+        event.email != currentUser.email ||
+        event.phone != (currentUser.phone ?? '') ||
+        event.country != (currentUser.country ?? '') ||
+        event.birthDate != (currentUser.birthDate ?? '') ||
+        (event.gender == 1 && currentUser.gender != 'MALE') ||
+        (event.gender == 2 && currentUser.gender != 'FEMALE') ||
+        event.avatarFile != null ||
+        event.deleteAvatar ||
+        event.avatarUrl != currentUser.avatarUrl;
+
+    emit(ProfileSuccess(user: currentUser, hasChanges: hasChanges));
   }
 
   Future<void> _onGetUser(
@@ -44,6 +70,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           event.avatarUrl!.isNotEmpty) {
         print('Delete file');
         await profileRepository.delImageUrl(event.avatarUrl!);
+        avatarUrl = null;
       } else if (event.avatarFile != null) {
         print('Upload avatar');
         avatarUrl = await profileRepository.uploadAvatar(event.avatarFile!);
