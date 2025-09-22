@@ -6,6 +6,7 @@ import 'package:share_your_tales/features/auth/presentation/pages/login_screen_v
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen_view.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_success_screen.dart';
+import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/pages/detail_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
@@ -30,7 +31,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/register', page: RegisterRoute.page),
     AutoRoute(path: '/registersuccess', page: RegisterSuccessRoute.page),
     AutoRoute(path: '/', page: LoaderRoute.page, initial: true),
-    AutoRoute(path: '/detailpost/', page: DetailPostRoute.page),
+    AutoRoute(path: '/detailpost', page: DetailPostRoute.page),
     AutoRoute(path: '/profile', page: ProfileRoute.page),
 
     AutoRoute(

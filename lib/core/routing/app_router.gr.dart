@@ -13,12 +13,20 @@ part of 'app_router.dart';
 /// generated route for
 /// [DetailPostScreen]
 class DetailPostRoute extends PageRouteInfo<DetailPostRouteArgs> {
-  DetailPostRoute({Key? key, required String id, List<PageRouteInfo>? children})
-    : super(
-        DetailPostRoute.name,
-        args: DetailPostRouteArgs(key: key, id: id),
-        initialChildren: children,
-      );
+  DetailPostRoute({
+    Key? key,
+    required Post post,
+    required void Function(Post) onLikePressed,
+    List<PageRouteInfo>? children,
+  }) : super(
+         DetailPostRoute.name,
+         args: DetailPostRouteArgs(
+           key: key,
+           post: post,
+           onLikePressed: onLikePressed,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'DetailPostRoute';
 
@@ -26,32 +34,42 @@ class DetailPostRoute extends PageRouteInfo<DetailPostRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<DetailPostRouteArgs>();
-      return DetailPostScreen(key: args.key, id: args.id);
+      return DetailPostScreen(
+        key: args.key,
+        post: args.post,
+        onLikePressed: args.onLikePressed,
+      );
     },
   );
 }
 
 class DetailPostRouteArgs {
-  const DetailPostRouteArgs({this.key, required this.id});
+  const DetailPostRouteArgs({
+    this.key,
+    required this.post,
+    required this.onLikePressed,
+  });
 
   final Key? key;
 
-  final String id;
+  final Post post;
+
+  final void Function(Post) onLikePressed;
 
   @override
   String toString() {
-    return 'DetailPostRouteArgs{key: $key, id: $id}';
+    return 'DetailPostRouteArgs{key: $key, post: $post, onLikePressed: $onLikePressed}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! DetailPostRouteArgs) return false;
-    return key == other.key && id == other.id;
+    return key == other.key && post == other.post;
   }
 
   @override
-  int get hashCode => key.hashCode ^ id.hashCode;
+  int get hashCode => key.hashCode ^ post.hashCode;
 }
 
 /// generated route for

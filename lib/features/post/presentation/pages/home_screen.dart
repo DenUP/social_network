@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/custom_switch.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_card.dart';
@@ -72,21 +73,17 @@ class HomeScreen extends StatelessWidget {
 
                           return PostCard(
                             onTap: () {
-                              context.router.push(DetailPostRoute(id: post.id));
+                              context.router.push(
+                                DetailPostRoute(
+                                  post: post,
+                                  onLikePressed: (updatedPost) =>
+                                      _onLikePressed(context, updatedPost),
+                                ),
+                              );
                             },
                             state: state,
                             post: post,
-                            onLikePressed: () {
-                              if (!post.isLiked) {
-                                context.read<PostListBloc>().add(
-                                  PostLikeEvent(id: post.id),
-                                );
-                              } else {
-                                context.read<PostListBloc>().add(
-                                  PostUnLikeEvent(id: post.id),
-                                );
-                              }
-                            },
+                            onLikePressed: () => _onLikePressed(context, post),
                           );
                         },
                       )
@@ -103,5 +100,13 @@ class HomeScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  void _onLikePressed(BuildContext context, Post post) {
+    if (!post.isLiked) {
+      context.read<PostListBloc>().add(PostLikeEvent(id: post.id));
+    } else {
+      context.read<PostListBloc>().add(PostUnLikeEvent(id: post.id));
+    }
   }
 }

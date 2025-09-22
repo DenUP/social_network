@@ -9,11 +9,16 @@ import 'package:share_your_tales/dependecy_injection.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
 
-class DrawerMenu extends StatelessWidget {
+class DrawerMenu extends StatefulWidget {
   final User user;
   final GlobalKey<ScaffoldState> scaffoldKey;
   const DrawerMenu({super.key, required this.user, required this.scaffoldKey});
 
+  @override
+  State<DrawerMenu> createState() => _DrawerMenuState();
+}
+
+class _DrawerMenuState extends State<DrawerMenu> {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
@@ -31,10 +36,11 @@ class DrawerMenu extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                user.avatarUrl != null && user.avatarUrl!.isNotEmpty
+                widget.user.avatarUrl != null &&
+                        widget.user.avatarUrl!.isNotEmpty
                     ? ClipOval(
                         child: Image.network(
-                          user.avatarUrl!,
+                          widget.user.avatarUrl!,
                           width: 80,
                           height: 80,
                           fit: BoxFit.cover,
@@ -80,7 +86,7 @@ class DrawerMenu extends StatelessWidget {
                       ),
                 SizedBox(height: 12),
                 Text(
-                  "${user.firstName == '' ? 'First' : user.firstName} ${user.lastName == '' ? 'Last' : user.lastName}",
+                  "${widget.user.firstName == '' ? 'First' : widget.user.firstName} ${widget.user.lastName == '' ? 'Last' : widget.user.lastName}",
                   style: textStyles.headlineSmall?.copyWith(
                     color: colorStyle.textPrimary,
                   ),
@@ -88,9 +94,12 @@ class DrawerMenu extends StatelessWidget {
                 SizedBox(height: 60),
 
                 InkWell(
-                  onTap: () {
-                    context.router.push(ProfileRoute());
-                    scaffoldKey.currentState?.closeDrawer();
+                  onTap: () async {
+                    final res = await context.router.push<User>(ProfileRoute());
+                    if (res != null) {
+                      setState(() {});
+                    }
+                    widget.scaffoldKey.currentState?.closeDrawer();
                   },
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
@@ -147,7 +156,7 @@ class DrawerMenu extends StatelessWidget {
             InkWell(
               onTap: () {
                 themeProvider.toggleTheme();
-                scaffoldKey.currentState?.openEndDrawer();
+                widget.scaffoldKey.currentState?.openEndDrawer();
               },
               child: Row(
                 mainAxisSize: MainAxisSize.max,

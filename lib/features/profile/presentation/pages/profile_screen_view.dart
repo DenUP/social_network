@@ -75,6 +75,7 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
           appBar: AppBar(
             leading: IconButton(
               onPressed: () {
+                // context.pop<User>(state.user);
                 context.router.replace(MainRoute(user: state.user));
               },
               icon: SvgPicture.asset(

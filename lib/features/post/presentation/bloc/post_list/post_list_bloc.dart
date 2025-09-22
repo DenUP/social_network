@@ -180,11 +180,13 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     PostLikeEvent event,
     Emitter<PostListState> emit,
   ) async {
-    _updatePostLikeInUi(event.id, emit);
+    await _updatePostLikeInUi(event.id, true, emit);
+
     try {
       await postRepository.likePost(event.id);
     } catch (e) {
       emit(PostListError(message: e.toString()));
+      await _updatePostLikeInUi(event.id, false, emit);
     }
   }
 
@@ -192,27 +194,31 @@ class PostListBloc extends Bloc<PostListEvent, PostListState> {
     PostUnLikeEvent event,
     Emitter<PostListState> emit,
   ) async {
-    _updatePostLikeInUi(event.id, emit);
+    await _updatePostLikeInUi(event.id, false, emit);
     try {
       await postRepository.unlikePost(event.id);
     } catch (e) {
       emit(PostListError(message: e.toString()));
+      await _updatePostLikeInUi(event.id, true, emit);
     }
   }
 
   Future<void> _updatePostLikeInUi(
     String postId,
+    bool targetIsLiked,
     Emitter<PostListState> emit,
   ) async {
     if (state is PostListSuccess) {
       final currentState = state as PostListSuccess;
       final updatePost = currentState.posts.map((post) {
         if (post.id == postId) {
+          if (post.isLiked == targetIsLiked) return post;
+
           return post.copyWith(
-            isLiked: !post.isLiked,
-            likesCount: post.isLiked
-                ? post.likesCount - 1
-                : post.likesCount + 1,
+            isLiked: targetIsLiked,
+            likesCount: targetIsLiked
+                ? post.likesCount + 1
+                : post.likesCount - 1,
           );
         }
         return post;
