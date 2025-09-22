@@ -11,6 +11,7 @@ class CustomTextField extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
+  final void Function(String)? onChanged;
 
   const CustomTextField({
     super.key,
@@ -20,6 +21,7 @@ class CustomTextField extends StatefulWidget {
     this.isObscureText,
     this.validator,
     this.keyboardType = TextInputType.text,
+    this.onChanged,
   });
 
   @override
@@ -99,6 +101,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
           validator: (value) {
             _validate(value);
             return widget.validator?.call(value);
+          },
+          onChanged: (value) {
+            widget.onChanged?.call(value);
           },
           decoration: InputDecoration(
             errorStyle: textStyles.labelSmall?.copyWith(
