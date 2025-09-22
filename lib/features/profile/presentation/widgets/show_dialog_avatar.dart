@@ -1,16 +1,24 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:image_picker/image_picker.dart';
 
-Future<String?> showDialogAvatar(BuildContext context) {
+Future<String?> showDialogAvatar(
+  BuildContext context, {
+  String? avatarUrl,
+  File? avatarFile,
+}) async {
   final colorStyle = Theme.of(context).appColors;
   final textStyles = Theme.of(context).textTheme;
   final lightTheme = Theme.of(context).brightness == Brightness.light;
   final picker = ImagePicker();
 
-  return showCupertinoModalPopup(
+  bool hasAvatar = avatarUrl != null || avatarFile != null;
+
+  return showCupertinoModalPopup<String>(
     context: context,
     builder: (context) {
       return CupertinoTheme(
@@ -30,7 +38,7 @@ Future<String?> showDialogAvatar(BuildContext context) {
                     context,
                     pickedFile.path,
                   );
-                  Navigator.pop(context, cropped);
+                  if (cropped != null) Navigator.pop(context, cropped);
                 }
               },
               child: Text(
@@ -50,32 +58,32 @@ Future<String?> showDialogAvatar(BuildContext context) {
                     context,
                     pickedFile.path,
                   );
-                  Navigator.pop(context, cropped);
+                  if (cropped != null) Navigator.pop(context, cropped);
                 }
               },
               child: Text(
-                'Choose from the library',
+                'Choose from library',
                 style: textStyles.bodyMedium?.copyWith(
                   color: colorStyle.textAccent,
                 ),
               ),
             ),
             CupertinoActionSheetAction(
-              onPressed: () {
-                Navigator.pop(context, 'Delete');
-              },
+              onPressed: hasAvatar
+                  ? () => Navigator.pop(context, 'Delete')
+                  : () => Navigator.pop(context),
               child: Text(
                 'Delete photo',
                 style: textStyles.bodyMedium?.copyWith(
-                  color: colorStyle.textNegative,
+                  color: hasAvatar
+                      ? colorStyle.textNegative
+                      : colorStyle.textSecondary,
                 ),
               ),
             ),
           ],
           cancelButton: CupertinoActionSheetAction(
-            onPressed: () {
-              Navigator.pop(context);
-            },
+            onPressed: () => Navigator.pop(context),
             child: Text(
               'Cancel',
               style: textStyles.bodyMedium?.copyWith(
@@ -101,10 +109,9 @@ Future<String?> _showCropDialog(BuildContext context, String imagePath) async {
       maxHeight: 500,
     );
 
-    if (croppedFile != null) {
-      return croppedFile.path;
-    }
+    return croppedFile?.path;
   } catch (e) {
     print("Ошибка при обрезке: $e");
+    return null;
   }
 }
