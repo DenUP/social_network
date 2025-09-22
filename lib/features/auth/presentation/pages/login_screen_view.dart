@@ -1,7 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
@@ -9,6 +9,7 @@ import 'package:share_your_tales/core/utils/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 
+@RoutePage()
 class LoginScreenView extends StatefulWidget {
   const LoginScreenView({super.key});
 
@@ -70,7 +71,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.goNamed(RouteConstans.main, extra: state.user);
+          context.router.push(MainRoute(user: state.user));
         }
       },
       builder: (context, state) {
@@ -142,7 +143,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                     CustimRichText(
                       text: 'No account?',
                       buttonText: 'Register',
-                      routeConstans: RouteConstans.register,
+                      route: RegisterRoute(),
                     ),
                     SizedBox(height: 20),
                     CustomButton(

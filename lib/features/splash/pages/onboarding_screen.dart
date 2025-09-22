@@ -1,7 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:share_your_tales/features/splash/widgets/onboarding_button.dart';
 import 'package:share_your_tales/features/splash/widgets/onboarding_rich_text.dart';
-
+@RoutePage()
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 

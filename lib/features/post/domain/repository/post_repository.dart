@@ -1,6 +1,5 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
-import 'package:share_your_tales/features/post/domain/entity/post_delete.dart';
 import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
 
 abstract class PostRepository {

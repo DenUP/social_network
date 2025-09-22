@@ -1,13 +1,14 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
-import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
+import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/custom_switch.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_card.dart';
 
+@RoutePage()
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -19,7 +20,7 @@ class HomeScreen extends StatelessWidget {
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
-          context.goNamed(RouteConstans.loader);
+          context.router.push(LoaderRoute());
         }
       },
       builder: (context, state) {
@@ -70,6 +71,9 @@ class HomeScreen extends StatelessWidget {
                           final post = state.posts[index];
 
                           return PostCard(
+                            onTap: () {
+                              context.router.push(DetailPostRoute(id: post.id));
+                            },
                             state: state,
                             post: post,
                             onLikePressed: () {

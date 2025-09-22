@@ -1,9 +1,9 @@
 import 'dart:io';
-
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_radio_button.dart';
@@ -14,6 +14,7 @@ import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc
 import 'package:share_your_tales/features/profile/presentation/widgets/show_data_picker.dart';
 import 'package:share_your_tales/features/profile/presentation/widgets/show_dialog_avatar.dart';
 
+@RoutePage()
 class ProfileScreenView extends StatefulWidget {
   const ProfileScreenView({super.key});
 
@@ -51,9 +52,10 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
         ? _selectValue = 2
         : _selectValue = null;
 
-    urlPhoto = user.avatarUrl;
     entityUrlPhoto = user.avatarUrl;
-    avatarFile = null;
+    if (avatarFile == null && !deleteAvatar) {
+      urlPhoto = user.avatarUrl;
+    }
   }
 
   @override
@@ -61,271 +63,295 @@ class _ProfileScreenViewState extends State<ProfileScreenView> {
     final lightTheme = Theme.of(context).brightness == Brightness.light;
     final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: SvgPicture.asset(
-            'assets/icons/arrow-left.svg',
-            colorFilter: ColorFilter.mode(
-              colorStyle.iconPrimary,
-              BlendMode.srcATop,
-            ),
-          ),
-        ),
-        centerTitle: true,
-        title: Text(
-          'Profile',
-          style: textStyles.headlineLarge?.copyWith(
-            color: colorStyle.textPrimary,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              if (_keyForm.currentState!.validate()) {
-                context.read<ProfileBloc>().add(
-                  ProfileEditUserEvent(
-                    email: _emailController.text,
-                    firstName: _firstNameController.text,
-                    lastName: _lastNameController.text,
-                    middleName: _surNameController.text,
-                    phone: _phoneController.text,
-                    avatarUrl: entityUrlPhoto,
-                    avatarFile: avatarFile,
-                    deleteAvatar: deleteAvatar,
-                    birthDate: _bDatController.text,
-                    country: _countryController.text,
-                    gender: _selectValue.toString(),
-                  ),
-                );
-              }
-            },
-            child: Text(
-              'Done',
-              style: textStyles.bodyMedium?.copyWith(
-                decoration: TextDecoration.underline,
-                color: colorStyle.textButtonAccentInitial,
+    return BlocConsumer<ProfileBloc, ProfileState>(
+      listener: (context, state) {
+        if (state is ProfileSuccess) {
+          _updateController(state.user);
+        }
+      },
+      builder: (context, state) {
+        if (state is! ProfileSuccess) return SizedBox();
+        return Scaffold(
+          appBar: AppBar(
+            leading: IconButton(
+              onPressed: () {
+                context.router.replace(MainRoute(user: state.user));
+              },
+              icon: SvgPicture.asset(
+                'assets/icons/arrow-left.svg',
+                colorFilter: ColorFilter.mode(
+                  colorStyle.iconPrimary,
+                  BlendMode.srcATop,
+                ),
               ),
             ),
+            centerTitle: true,
+            title: Text(
+              'Profile',
+              style: textStyles.headlineLarge?.copyWith(
+                color: colorStyle.textPrimary,
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: state.hasChanges
+                    ? () {
+                        if (_keyForm.currentState!.validate()) {
+                          context.read<ProfileBloc>().add(
+                            ProfileEditUserEvent(
+                              email: _emailController.text,
+                              firstName: _firstNameController.text,
+                              lastName: _lastNameController.text,
+                              middleName: _surNameController.text,
+                              phone: _phoneController.text,
+                              avatarUrl: entityUrlPhoto,
+                              avatarFile: avatarFile,
+                              deleteAvatar: deleteAvatar,
+                              birthDate: _bDatController.text,
+                              country: _countryController.text,
+                              gender: _selectValue.toString(),
+                            ),
+                          );
+                        }
+                      }
+                    : null,
+                child: Text(
+                  'Done',
+                  style: textStyles.bodyMedium?.copyWith(
+                    decoration: TextDecoration.underline,
+                    color: state.hasChanges
+                        ? colorStyle.textButtonAccentInitial
+                        : colorStyle.textButtonAccentDisabled,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-      body: BlocConsumer<ProfileBloc, ProfileState>(
-        listener: (context, state) {
-          if (state is ProfileSuccess) {
-            _updateController(state.user);
-          }
-        },
-        builder: (context, state) {
-          return state is ProfileSuccess
-              ? SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  // Значение взяты из макета figma (Вокруг аватарки)
+                  padding: const EdgeInsets.fromLTRB(107, 12, 107, 32),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Padding(
-                        // Значение взяты из макета figma (Вокруг аватарки)
-                        padding: const EdgeInsets.fromLTRB(107, 12, 107, 32),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                      InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () async {
+                          final pathPhoto = await showDialogAvatar(
+                            context,
+                            avatarFile: avatarFile,
+                            avatarUrl: urlPhoto,
+                          );
+                          setState(() {
+                            if (pathPhoto == 'Delete') {
+                              deleteAvatar = true;
+                              urlPhoto = null;
+                              avatarFile = null;
+                            } else if (pathPhoto != null &&
+                                pathPhoto.isNotEmpty) {
+                              deleteAvatar = false;
+                              avatarFile = File(pathPhoto);
+                              urlPhoto = null;
+                            }
+                          });
+                          _dispatchProfileChanged();
+                        },
+                        child: Stack(
                           children: [
-                            InkWell(
-                              borderRadius: BorderRadius.circular(16),
-                              onTap: () async {
-                                final pathPhoto = await showDialogAvatar(
-                                  context,
-                                );
-                                setState(() {
-                                  if (pathPhoto == 'Delete') {
-                                    deleteAvatar = true;
-                                    urlPhoto = null;
-                                    avatarFile = null;
-                                  } else if (pathPhoto != null &&
-                                      pathPhoto.isNotEmpty) {
-                                    deleteAvatar = false;
-                                    urlPhoto = pathPhoto;
-                                    avatarFile = File(pathPhoto);
-                                  }
-                                });
-                              },
-                              child: Stack(
-                                children: [
-                                  CustomAvatar(
-                                    localAvatar: avatarFile?.path,
-                                    avatarUrl: urlPhoto,
-                                    radius: 80,
+                            CustomAvatar(
+                              localAvatar: avatarFile?.path,
+                              avatarUrl: urlPhoto,
+                              radius: 80,
+                            ),
+                            Positioned(
+                              bottom: 0,
+                              right: 0,
+                              child: CircleAvatar(
+                                radius: 20,
+                                backgroundColor: lightTheme
+                                    ? colorStyle.primaryInitial
+                                    : colorStyle.secondaryPressed,
+                                child: SvgPicture.asset(
+                                  colorFilter: ColorFilter.mode(
+                                    lightTheme ? Colors.white : Colors.black,
+                                    BlendMode.srcATop,
                                   ),
-                                  Positioned(
-                                    bottom: 0,
-                                    right: 0,
-                                    child: CircleAvatar(
-                                      radius: 20,
-                                      backgroundColor: lightTheme
-                                          ? colorStyle.primaryInitial
-                                          : colorStyle.secondaryPressed,
-                                      child: SvgPicture.asset(
-                                        colorFilter: ColorFilter.mode(
-                                          lightTheme
-                                              ? Colors.white
-                                              : Colors.black,
-                                          BlendMode.srcATop,
-                                        ),
-                                        'assets/icons/camera.svg',
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                  'assets/icons/camera.svg',
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Form(
-                          autovalidateMode: AutovalidateMode.onUnfocus,
-                          key: _keyForm,
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Form(
+                    autovalidateMode: AutovalidateMode.onUnfocus,
+                    key: _keyForm,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Personal info',
+                          style: textStyles.bodyLarge?.copyWith(
+                            color: colorStyle.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'First name',
+                          hintText: 'Enter your first name',
+                          controller: _firstNameController,
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Last name',
+                          hintText: 'Enter your last name',
+                          controller: _lastNameController,
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Surname',
+                          hintText: 'Enter your surname',
+                          controller: _surNameController,
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+                        SizedBox(height: 32),
+
+                        // Gender
+                        Text(
+                          'Gender',
+                          style: textStyles.bodyLarge?.copyWith(
+                            color: colorStyle.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        RadioGroup<int>(
+                          groupValue: _selectValue,
+                          onChanged: (value) {
+                            setState(() {
+                              _selectValue = value;
+                            });
+                          },
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Personal info',
-                                style: textStyles.bodyLarge?.copyWith(
-                                  color: colorStyle.textPrimary,
-                                ),
+                              CustomRadioButton(
+                                title: 'Male',
+                                value: 1,
+                                onTap: () => setState(() => _selectValue = 1),
                               ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'First name',
-                                hintText: 'Enter your first name',
-                                controller: _firstNameController,
+                              CustomRadioButton(
+                                title: 'Female',
+                                value: 2,
+                                onTap: () => setState(() => _selectValue = 2),
                               ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'Last name',
-                                hintText: 'Enter your last name',
-                                controller: _lastNameController,
-                              ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'Surname',
-                                hintText: 'Enter your surname',
-                                controller: _surNameController,
-                              ),
-                              SizedBox(height: 32),
-
-                              // Gender
-                              Text(
-                                'Gender',
-                                style: textStyles.bodyLarge?.copyWith(
-                                  color: colorStyle.textPrimary,
-                                ),
-                              ),
-                              SizedBox(height: 16),
-                              RadioGroup<int>(
-                                groupValue: _selectValue,
-                                onChanged: (value) {
-                                  setState(() {
-                                    _selectValue = value;
-                                  });
-                                },
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CustomRadioButton(
-                                      title: 'Male',
-                                      value: 1,
-                                      onTap: () =>
-                                          setState(() => _selectValue = 1),
-                                    ),
-                                    CustomRadioButton(
-                                      title: 'Female',
-                                      value: 2,
-                                      onTap: () =>
-                                          setState(() => _selectValue = 2),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: 32),
-                              Text(
-                                'Date of birth',
-                                style: textStyles.bodyLarge?.copyWith(
-                                  color: colorStyle.textPrimary,
-                                ),
-                              ),
-                              SizedBox(height: 10),
-                              InkWell(
-                                onTap: () async {
-                                  final pickedDate = await showDataPicker(
-                                    context,
-                                  );
-                                  if (pickedDate != null) {
-                                    _bDatController.text =
-                                        "${pickedDate.year}-"
-                                        "${pickedDate.month.toString().padLeft(2, '0')}-"
-                                        "${pickedDate.day.toString().padLeft(2, '0')}";
-                                  }
-                                },
-                                child: AbsorbPointer(
-                                  // блокирует ввод текста руками
-                                  child: CustomTextField(
-                                    title: 'B-day',
-                                    hintText: 'Enter B-day',
-                                    controller: _bDatController,
-                                  ),
-                                ),
-                              ),
-                              // Account info
-                              SizedBox(height: 32),
-                              Text(
-                                'Account info',
-                                style: textStyles.bodyLarge?.copyWith(
-                                  color: colorStyle.textPrimary,
-                                ),
-                              ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'E-mail',
-                                hintText: 'Enter your e-mail',
-                                controller: _emailController,
-                                keyboardType: TextInputType.emailAddress,
-                                validator: (value) {
-                                  return validatorEmail(value);
-                                },
-                              ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'Phone number',
-                                hintText: 'Enter your phone',
-                                controller: _phoneController,
-                                keyboardType: TextInputType.phone,
-                                validator: (value) {
-                                  return validatorPhone(value);
-                                },
-                              ),
-                              SizedBox(height: 16),
-                              CustomTextField(
-                                title: 'Country',
-                                hintText: 'Enter your country',
-                                controller: _countryController,
-                                keyboardType: TextInputType.streetAddress,
-                              ),
-                              // footer
-                              SizedBox(height: 50),
                             ],
                           ),
                         ),
-                      ),
-                    ],
+                        SizedBox(height: 32),
+                        Text(
+                          'Date of birth',
+                          style: textStyles.bodyLarge?.copyWith(
+                            color: colorStyle.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: 10),
+                        InkWell(
+                          onTap: () async {
+                            final pickedDate = await showDataPicker(context);
+                            if (pickedDate != null) {
+                              _bDatController.text =
+                                  "${pickedDate.year}-"
+                                  "${pickedDate.month.toString().padLeft(2, '0')}-"
+                                  "${pickedDate.day.toString().padLeft(2, '0')}";
+                            }
+                          },
+                          child: AbsorbPointer(
+                            // блокирует ввод текста руками
+                            child: CustomTextField(
+                              title: 'B-day',
+                              hintText: 'Enter B-day',
+                              controller: _bDatController,
+                              onChanged: (_) => _dispatchProfileChanged(),
+                            ),
+                          ),
+                        ),
+                        // Account info
+                        SizedBox(height: 32),
+                        Text(
+                          'Account info',
+                          style: textStyles.bodyLarge?.copyWith(
+                            color: colorStyle.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'E-mail',
+                          hintText: 'Enter your e-mail',
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: (value) {
+                            return validatorEmail(value);
+                          },
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Phone number',
+                          hintText: 'Enter your phone',
+                          controller: _phoneController,
+                          keyboardType: TextInputType.phone,
+                          validator: (value) {
+                            return validatorPhone(value);
+                          },
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Country',
+                          hintText: 'Enter your country',
+                          controller: _countryController,
+                          keyboardType: TextInputType.streetAddress,
+                          onChanged: (_) => _dispatchProfileChanged(),
+                        ),
+
+                        // footer
+                        SizedBox(height: 50),
+                      ],
+                    ),
                   ),
-                )
-              : state is ProfileError
-              ? Center(child: Text(state.error))
-              : SizedBox();
-        },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _dispatchProfileChanged() {
+    context.read<ProfileBloc>().add(
+      ProfileChangedEvent(
+        firstName: _firstNameController.text,
+        lastName: _lastNameController.text,
+        middleName: _surNameController.text,
+        email: _emailController.text,
+        phone: _phoneController.text,
+        country: _countryController.text,
+        birthDate: _bDatController.text,
+        gender: _selectValue,
+        avatarUrl: entityUrlPhoto,
+        avatarFile: avatarFile,
+        deleteAvatar: deleteAvatar,
       ),
     );
   }

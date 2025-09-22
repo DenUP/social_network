@@ -1,7 +1,6 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
-import 'package:share_your_tales/features/post/domain/entity/post_delete.dart';
 import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_remote_data_source.dart';
 import 'package:share_your_tales/features/post/domain/repository/post_repository.dart';

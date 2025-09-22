@@ -617,6 +617,7 @@ extension UtilityExtension$Mutation$UserEditProfile$userEditProfile$problem
   >
   get copyWith =>
       CopyWith$Mutation$UserEditProfile$userEditProfile$problem(this, (i) => i);
+
   _T when<_T>({
     required _T Function(
       Mutation$UserEditProfile$userEditProfile$problem$$EmailAlreadyUsedProblem,

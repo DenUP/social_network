@@ -65,7 +65,7 @@ Future<void> init() async {
       userMapper: getIt(),
       localDataSource: getIt(),
       remoteDataSource: getIt(),
-      authLocalDataSource: getIt()
+      authLocalDataSource: getIt(),
     ),
   );
 

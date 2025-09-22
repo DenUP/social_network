@@ -1,8 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
 import 'package:share_your_tales/dependecy_injection.dart';
@@ -89,7 +89,8 @@ class DrawerMenu extends StatelessWidget {
 
                 InkWell(
                   onTap: () {
-                    context.pushNamed(RouteConstans.profile);
+                    context.router.push(ProfileRoute());
+                    scaffoldKey.currentState?.closeDrawer();
                   },
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
@@ -117,7 +118,7 @@ class DrawerMenu extends StatelessWidget {
                 InkWell(
                   onTap: () async {
                     await getIt.get<AuthRepository>().signOut();
-                    context.pushReplacementNamed(RouteConstans.loader);
+                    context.router.replace(LoaderRoute());
                   },
                   child: Row(
                     mainAxisSize: MainAxisSize.max,

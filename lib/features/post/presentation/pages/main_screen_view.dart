@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
@@ -5,12 +6,12 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
-import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
+import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/my_posts_screen.dart';
 import 'package:share_your_tales/features/post/presentation/widget/drawer_menu.dart';
-
+@RoutePage()
 class MainScreenView extends StatefulWidget {
   final User user;
   const MainScreenView({super.key, required this.user});

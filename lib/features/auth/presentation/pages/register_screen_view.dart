@@ -1,7 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
@@ -9,6 +9,7 @@ import 'package:share_your_tales/core/utils/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 
+@RoutePage()
 class RegisterScreenView extends StatefulWidget {
   const RegisterScreenView({super.key});
 
@@ -81,7 +82,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.goNamed(RouteConstans.registersuccess);
+          context.router.push(RegisterSuccessRoute());
         }
       },
       builder: (context, state) {
@@ -170,7 +171,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
                     CustimRichText(
                       text: 'Already have an account? ',
                       buttonText: 'Log in',
-                      routeConstans: RouteConstans.login,
+                      route: LoginRoute(),
                     ),
                     SizedBox(height: 20),
                     CustomButton(

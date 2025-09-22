@@ -1,12 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
 
-class RegisterSuccess extends StatelessWidget {
-  const RegisterSuccess({super.key});
+@RoutePage()
+class RegisterSuccessScreen extends StatelessWidget {
+  const RegisterSuccessScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class RegisterSuccess extends StatelessWidget {
             CustomButton(
               title: 'Continue',
               onTap: () {
-                context.goNamed(RouteConstans.loader);
+                context.router.replace(LoaderRoute());
               },
               isLoading: false,
             ),

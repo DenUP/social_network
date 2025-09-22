@@ -1,12 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
-import 'package:share_your_tales/features/post/presentation/bloc/post_list_bloc.dart';
+import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_card.dart';
 
+@RoutePage()
 class MyPostsScreen extends StatelessWidget {
   const MyPostsScreen({super.key});
 
@@ -19,7 +20,7 @@ class MyPostsScreen extends StatelessWidget {
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
-          context.goNamed(RouteConstans.loader);
+          context.router.push(LoaderRoute());
         }
       },
       builder: (context, state) {
@@ -104,6 +105,11 @@ class MyPostsScreen extends StatelessWidget {
                                 ),
                               ),
                               child: PostCard(
+                                onTap: () {
+                                  context.router.push(
+                                    DetailPostRoute(id: post.id),
+                                  );
+                                },
                                 state: state,
                                 post: post,
                                 onLikePressed: () {
@@ -128,6 +134,22 @@ class MyPostsScreen extends StatelessWidget {
                     ),
                   )
                 : SizedBox(child: Text('Error $state')),
+          ),
+          floatingActionButton: FloatingActionButton(
+            backgroundColor: lightTheme
+                ? colorStyle.primaryInitial
+                : colorStyle.iconAccent,
+            onPressed: () {},
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(32),
+            ),
+            child: SvgPicture.asset(
+              'assets/icons/plus-1.svg',
+              colorFilter: ColorFilter.mode(
+                colorStyle.iconContrast,
+                BlendMode.srcATop,
+              ),
+            ),
           ),
         );
       },
