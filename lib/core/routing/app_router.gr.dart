@@ -11,6 +11,38 @@
 part of 'app_router.dart';
 
 /// generated route for
+/// [CreatePostScreen]
+class CreatePostRoute extends PageRouteInfo<void> {
+  const CreatePostRoute({List<PageRouteInfo>? children})
+    : super(CreatePostRoute.name, initialChildren: children);
+
+  static const String name = 'CreatePostRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CreatePostScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [CreatePostScreenView]
+class CreatePostRouteView extends PageRouteInfo<void> {
+  const CreatePostRouteView({List<PageRouteInfo>? children})
+    : super(CreatePostRouteView.name, initialChildren: children);
+
+  static const String name = 'CreatePostRouteView';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CreatePostScreenView();
+    },
+  );
+}
+
+/// generated route for
 /// [DetailPostScreen]
 class DetailPostRoute extends PageRouteInfo<DetailPostRouteArgs> {
   DetailPostRoute({

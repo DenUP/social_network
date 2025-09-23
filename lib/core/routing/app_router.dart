@@ -1,11 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
-import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/login_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/login_screen_view.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_screen_view.dart';
 import 'package:share_your_tales/features/auth/presentation/pages/register_success_screen.dart';
+import 'package:share_your_tales/features/create/presentation/pages/create_post_screen.dart';
+import 'package:share_your_tales/features/create/presentation/pages/create_post_screen_view.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/pages/detail_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
@@ -32,6 +33,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/', page: LoaderRoute.page, initial: true),
     AutoRoute(path: '/detailpost', page: DetailPostRoute.page),
     AutoRoute(path: '/profile', page: ProfileRoute.page),
+    AutoRoute(path: '/c', page: CreatePostRoute.page),
 
     AutoRoute(
       path: '/main',
