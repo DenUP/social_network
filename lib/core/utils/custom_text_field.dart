@@ -12,6 +12,7 @@ class CustomTextField extends StatefulWidget {
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
   final void Function(String)? onChanged;
+  final bool isMultiline;
 
   const CustomTextField({
     super.key,
@@ -22,6 +23,7 @@ class CustomTextField extends StatefulWidget {
     this.validator,
     this.keyboardType = TextInputType.text,
     this.onChanged,
+    this.isMultiline = false,
   });
 
   @override
@@ -45,7 +47,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           _currentState = TextFieldState.initial;
         });
       }
-      if (!focusNode.hasFocus) {
+      if (!focusNode.hasFocus && widget.validator != null) {
         final result = widget.validator?.call(widget.controller.text);
         setState(() {
           _currentState = result == null
@@ -90,6 +92,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           focusNode: focusNode,
           controller: widget.controller,
           obscureText: _isObcureText,
+          maxLines: widget.isMultiline ? null : 1,
           style: textStyles.labelMedium?.copyWith(
             color: _currentState == TextFieldState.error
                 ? colorStyle.textNegative
