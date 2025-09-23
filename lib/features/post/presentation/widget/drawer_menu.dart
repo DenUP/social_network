@@ -43,6 +43,9 @@ class _DrawerMenuState extends State<DrawerMenu> {
                           widget.user.avatarUrl!,
                           width: 80,
                           height: 80,
+                          cacheWidth:
+                              (80 * MediaQuery.of(context).devicePixelRatio)
+                                  .round(),
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(
