@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/graphql_client.dart';
+import 'package:share_your_tales/core/utils/s3_image.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_local_data_source_impl.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_remote_data_source_impl.dart';
@@ -10,6 +11,10 @@ import 'package:share_your_tales/features/auth/data/repository/auth_repository_i
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_remote_data_source.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
+import 'package:share_your_tales/features/create/data/repository/create_remote_data_source_impl.dart';
+import 'package:share_your_tales/features/create/data/repository/create_repository_impl.dart';
+import 'package:share_your_tales/features/create/domain/repository/create_remote_data_source.dart';
+import 'package:share_your_tales/features/create/domain/repository/create_repository.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/data/repository/post_remote_data_source_impl.dart';
 import 'package:share_your_tales/features/post/data/repository/post_repository_impl.dart';
@@ -26,7 +31,6 @@ final getIt = GetIt.instance;
 
 Future<void> init() async {
   getIt.registerLazySingleton(() => FlutterSecureStorage());
-
   getIt.registerLazySingleton<Dio>(
     () => Dio(
       BaseOptions(
@@ -36,6 +40,7 @@ Future<void> init() async {
       ),
     ),
   );
+  getIt.registerLazySingleton(() => S3Image(dio: getIt()));
 
   // Local Data Source
   getIt.registerLazySingleton<AuthLocalDataSource>(
@@ -58,7 +63,12 @@ Future<void> init() async {
     ),
   );
   getIt.registerLazySingleton<PostRepository>(
-    () => PostRepositoryImpl(remoteDataSource: getIt(), postMapper: getIt()),
+    () => PostRepositoryImpl(
+      remoteDataSource: getIt(),
+      postMapper: getIt(),
+      authLocalDataSource: getIt(),
+      s3image: getIt(),
+    ),
   );
   getIt.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(
@@ -66,6 +76,15 @@ Future<void> init() async {
       localDataSource: getIt(),
       remoteDataSource: getIt(),
       authLocalDataSource: getIt(),
+      s3image: getIt(),
+    ),
+  );
+  getIt.registerLazySingleton<CreateRepository>(
+    () => CreateRepositoryImpl(
+      authLocalDataSource: getIt(),
+      createRemoteDataSource: getIt(),
+      postMapper: getIt(),
+      s3image: getIt(),
     ),
   );
 
@@ -81,5 +100,12 @@ Future<void> init() async {
   );
   getIt.registerLazySingleton<ProfileRemoteDataSource>(
     () => ProfileRemoteDataSourceImpl(client: getIt(), dio: getIt()),
+  );
+  getIt.registerLazySingleton<CreateRemoteDataSource>(
+    () => CreateRemoteDataSourceImpl(
+      client: getIt(),
+      secureStorage: getIt(),
+      dio: getIt(),
+    ),
   );
 }
