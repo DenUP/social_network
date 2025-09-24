@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -51,30 +50,5 @@ class CreateRemoteDataSourceImpl implements CreateRemoteDataSource {
       throw Exception('Data == null');
     }
     return Mutation$PostCreate.fromJson(data);
-  }
-
-  @override
-  Future<String> getImageUrl(String token, String fileName) async {
-    final response = await dio.get(
-      '/v1/aws/signed-url',
-      queryParameters: {'fileName': fileName, 'fileCategory': 'POSTS'},
-      options: Options(
-        headers: {
-          'accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      ),
-    );
-    return response.data;
-  }
-
-  @override
-  Future<void> uploadFileToS3(String getImageUrl, File file) async {
-    print("uploadFileToS3 - $getImageUrl");
-    await dio.put(
-      getImageUrl,
-      data: file.openRead(),
-      options: Options(headers: {'Content-Type': 'image/jpeg'}),
-    );
   }
 }

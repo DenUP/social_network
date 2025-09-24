@@ -6,4 +6,6 @@ abstract class CreateRepository {
   Future<Post> createPost(String title, String description, String mediaUrl);
 
   Future<String> uploadPostsImg(File file);
+  
+
 }
