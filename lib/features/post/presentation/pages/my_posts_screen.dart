@@ -135,7 +135,7 @@ class MyPostsScreen extends StatelessWidget {
             backgroundColor: lightTheme
                 ? colorStyle.primaryInitial
                 : colorStyle.iconAccent,
-            onPressed: () {},
+            onPressed: () => context.router.push(CreatePostRoute()),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32),
             ),
