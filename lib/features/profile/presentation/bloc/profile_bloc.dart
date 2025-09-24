@@ -15,6 +15,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<ProfileGetUserEvent>(_onGetUser);
     on<ProfileEditUserEvent>(_onEditUser);
     on<ProfileChangedEvent>(_onProfileChanged);
+    on<ProfileSignOutEvent>(_onSignOut);
+    on<ProfileSignInEvent>(_onSignIn);
   }
 
   void _onProfileChanged(
@@ -91,5 +93,16 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       print(e);
       emit(ProfileError(error: e.toString()));
     }
+  }
+
+  void _onSignOut(ProfileSignOutEvent event, Emitter<ProfileState> emit) {
+    emit(ProfileInitial());
+  }
+
+  Future<void> _onSignIn(
+    ProfileSignInEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    add(ProfileGetUserEvent());
   }
 }

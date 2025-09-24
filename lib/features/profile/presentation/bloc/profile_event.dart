@@ -93,3 +93,7 @@ final class ProfileEditUserEvent extends ProfileEvent {
     gender,
   ];
 }
+
+final class ProfileSignOutEvent extends ProfileEvent {}
+
+final class ProfileSignInEvent extends ProfileEvent {}

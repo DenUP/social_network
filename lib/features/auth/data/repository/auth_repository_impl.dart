@@ -1,3 +1,5 @@
+import 'package:graphql/client.dart';
+import 'package:share_your_tales/dependecy_injection.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
@@ -90,5 +92,6 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> signOut() async {
     await localDataSource.clearUser();
     await localDataSource.clearToken();
+    getIt<GraphQLClient>().cache.store.reset();
   }
 }
