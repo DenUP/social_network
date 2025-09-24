@@ -1,4 +1,6 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/core/utils/s3_image.dart';
+import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/domain/entity/post_page.dart';
@@ -8,10 +10,14 @@ import 'package:share_your_tales/features/post/domain/repository/post_repository
 class PostRepositoryImpl implements PostRepository {
   final PostRemoteDataSource remoteDataSource;
   final PostMapper postMapper;
+  final AuthLocalDataSource authLocalDataSource;
+  final S3Image s3image;
 
   PostRepositoryImpl({
     required this.remoteDataSource,
     required this.postMapper,
+    required this.authLocalDataSource,
+    required this.s3image,
   });
   @override
   Future<Post> getPost(String id) async {
