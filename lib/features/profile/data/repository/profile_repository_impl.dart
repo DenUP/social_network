@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:path/path.dart' as path;
 
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
+import 'package:share_your_tales/core/utils/s3_image.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
@@ -14,12 +15,14 @@ class ProfileRepositoryImpl implements ProfileRepository {
   final ProfileRemoteDataSource remoteDataSource;
   final UserMapper userMapper;
   final AuthLocalDataSource authLocalDataSource;
+  final S3Image s3image;
 
   ProfileRepositoryImpl({
     required this.userMapper,
     required this.localDataSource,
     required this.remoteDataSource,
     required this.authLocalDataSource,
+    required this.s3image,
   });
   @override
   Future<User?> getUser() async {
@@ -84,11 +87,15 @@ class ProfileRepositoryImpl implements ProfileRepository {
       throw Exception('Token is nullable');
     }
     final fileName = path.basename(file.path);
-    final getImageUrl = await remoteDataSource.getImageUrl(token, fileName);
+    final getImageUrl = await s3image.getSignedUrl(
+      token: token,
+      fileName: fileName,
+      fileCategory: 'AVATARS',
+    );
 
     final uri = Uri.parse(getImageUrl);
     final fileUrl = uri.replace(query: '').toString();
-    await remoteDataSource.uploadFileToS3(getImageUrl, file);
+    await s3image.uploadFileToS3(getImageUrl, file);
     return fileUrl;
   }
 
@@ -102,6 +109,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
     final uri = Uri.parse(fileName);
     final fileKey = uri.path.substring(1);
     print('fileKey - $fileKey');
-    await remoteDataSource.delImageUrl(token, fileKey);
+    await s3image.delImageUrl(
+      token: token,
+      fileName: fileKey,
+      fileCategory: 'AVATARS',
+    );
   }
 }

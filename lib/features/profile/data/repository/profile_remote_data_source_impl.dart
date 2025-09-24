@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
@@ -54,44 +52,5 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     if (problem != null) throw Exception(problem);
     final user = response.userEditProfile;
     return user;
-  }
-
-  @override
-  Future<String> getImageUrl(String token, String fileName) async {
-    final response = await dio.get(
-      '/v1/aws/signed-url',
-      queryParameters: {'fileName': fileName, 'fileCategory': 'AVATARS'},
-      options: Options(
-        headers: {
-          'accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      ),
-    );
-    return response.data;
-  }
-
-  @override
-  Future<void> uploadFileToS3(String getImageUrl, File file) async {
-    print("uploadFileToS3 - $getImageUrl");
-    await dio.put(
-      getImageUrl,
-      data: file.openRead(),
-      options: Options(headers: {'Content-Type': 'image/jpeg'}),
-    );
-  }
-
-  @override
-  Future<void> delImageUrl(String token, String fileName) async {
-    await dio.delete(
-      '/v1/aws/delete-s3-file',
-      queryParameters: {'fileCategory': 'AVATARS', 'fileKey': fileName},
-      options: Options(
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      ),
-    );
   }
 }
