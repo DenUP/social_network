@@ -23,7 +23,6 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
 
     // Date
     DateTime parsedDate = DateTime.parse(post.createdAt);

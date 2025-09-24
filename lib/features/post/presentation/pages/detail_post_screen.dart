@@ -46,7 +46,6 @@ class _DetailPostScreenState extends State<DetailPostScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
     final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
     // дата

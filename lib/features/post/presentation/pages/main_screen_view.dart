@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
@@ -51,9 +50,7 @@ class _MainScreenViewState extends State<MainScreenView> {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
 
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {

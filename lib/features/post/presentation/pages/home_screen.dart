@@ -16,8 +16,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
         if (state is PostListError) {
