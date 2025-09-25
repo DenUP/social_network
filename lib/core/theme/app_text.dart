@@ -22,6 +22,12 @@ TextTheme appText = TextTheme(
     fontWeight: FontWeight.w400,
     fontSize: 32,
   ),
+  // Title 4_SemiBold_20pt
+  headlineSmall: TextStyle(
+    fontFamily: 'Outfit',
+    fontWeight: FontWeight.w600,
+    fontSize: 20,
+  ),
 
   // Headline
 

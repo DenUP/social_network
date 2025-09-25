@@ -1,4 +1,6 @@
-class User {
+import 'package:equatable/equatable.dart';
+
+class User extends Equatable {
   final String id;
   final String? firstName;
   final String? lastName;
@@ -28,4 +30,21 @@ class User {
     required this.updatedAt,
     required this.deletedAt,
   });
+
+  @override
+  List<Object?> get props => [
+    id,
+    firstName,
+    lastName,
+    middleName,
+    email,
+    phone,
+    avatarUrl,
+    birthDate,
+    gender,
+    country,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
 }

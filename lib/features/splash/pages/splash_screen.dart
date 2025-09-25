@@ -1,12 +1,13 @@
 import 'dart:io';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/features/splash/pages/onboarding_screen.dart';
 
+@RoutePage()
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -46,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(seconds: Platform.isAndroid ? 3 : 0), () {
         if (!mounted) return;
-        Platform.isAndroid ? context.goNamed(RouteConstans.onboarding) : null;
+        Platform.isAndroid ? context.router.push(OnboardingRoute()) : null;
       });
     });
   }

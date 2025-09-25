@@ -1,14 +1,18 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/dependecy_injection.dart';
+import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
+import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 
+@RoutePage()
 class LoginScreenView extends StatefulWidget {
   const LoginScreenView({super.key});
 
@@ -62,7 +66,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthBloc, AuthState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state is AuthError) {
           setState(() {
             serverErrorMessage = state.message;
@@ -70,7 +74,14 @@ class _LoginScreenViewState extends State<LoginScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.goNamed(RouteConstans.main);
+          context.read<ProfileBloc>().add(ProfileSignInEvent());
+          print('Начало');
+          print('uSER');
+          print(await getIt<AuthRepository>().getUser());
+          print('Token');
+          print(await getIt<AuthRepository>().getToken());
+          print('конец');
+          context.router.replace(MainRoute());
         }
       },
       builder: (context, state) {
@@ -142,7 +153,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                     CustimRichText(
                       text: 'No account?',
                       buttonText: 'Register',
-                      routeConstans: RouteConstans.register,
+                      route: RegisterRoute(),
                     ),
                     SizedBox(height: 20),
                     CustomButton(

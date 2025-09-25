@@ -1,7 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:share_your_tales/core/routing/route_constant.dart';
+import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_color.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 
@@ -21,7 +21,7 @@ class OnboardingRichText extends StatelessWidget {
             text: 'Log in',
             recognizer: TapGestureRecognizer()
               ..onTap = () {
-                context.goNamed(RouteConstans.login);
+                context.router.push(LoginRoute());
               },
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               decoration: TextDecoration.underline,

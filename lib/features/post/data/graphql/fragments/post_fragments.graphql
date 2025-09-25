@@ -1,0 +1,15 @@
+fragment PostModel on PostModel {
+  author{
+    ...UserModel
+  }
+  authorId
+  createdAt
+  deletedAt
+  description
+  id
+  isLiked
+  likesCount
+  mediaUrl
+  title
+  updatedAt
+}

@@ -22,7 +22,10 @@ ThemeData createLightTheme() => ThemeData.light().copyWith(
   ),
   brightness: Brightness.light,
   scaffoldBackgroundColor: LightColorScheme().bgPrimary,
-  appBarTheme: AppBarTheme(backgroundColor: LightColorScheme().bgPrimary),
+  appBarTheme: AppBarTheme(
+    backgroundColor: LightColorScheme().bgPrimary,
+    scrolledUnderElevation: 0,
+  ),
   textSelectionTheme: TextSelectionThemeData(
     cursorColor: LightColorScheme().iconAccent,
     selectionColor: LightColorScheme().iconAccent.withValues(alpha: 0.8),

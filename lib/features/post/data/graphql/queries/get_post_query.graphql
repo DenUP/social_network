@@ -1,0 +1,5 @@
+query GetPost($input: PostIdRequest!){
+    post(input: $input){
+        ...PostModel
+    }
+}

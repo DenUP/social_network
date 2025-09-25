@@ -19,6 +19,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       final user = await authRepository.signIn(event.email, event.password);
       emit(AuthSuccess(user: user));
+      await authRepository.saveUser(user);
     } catch (e) {
       emit(AuthError(message: e.toString()));
     }
@@ -32,6 +33,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         event.password,
         event.passwordConfirm,
       );
+      await authRepository.saveUser(user);
       emit(AuthSuccess(user: user));
     } catch (e) {
       emit(AuthError(message: e.toString()));

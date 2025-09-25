@@ -10,6 +10,9 @@ class CustomTextField extends StatefulWidget {
   final bool? isObscureText;
   final TextEditingController controller;
   final String? Function(String?)? validator;
+  final TextInputType keyboardType;
+  final void Function(String)? onChanged;
+  final bool isMultiline;
 
   const CustomTextField({
     super.key,
@@ -18,6 +21,9 @@ class CustomTextField extends StatefulWidget {
     required this.controller,
     this.isObscureText,
     this.validator,
+    this.keyboardType = TextInputType.text,
+    this.onChanged,
+    this.isMultiline = false,
   });
 
   @override
@@ -36,7 +42,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
     super.initState();
 
     focusNode.addListener(() {
-      if (!focusNode.hasFocus) {
+      if (focusNode.hasFocus) {
+        setState(() {
+          _currentState = TextFieldState.initial;
+        });
+      }
+      if (!focusNode.hasFocus && widget.validator != null) {
         final result = widget.validator?.call(widget.controller.text);
         setState(() {
           _currentState = result == null
@@ -77,9 +88,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ),
         ),
         TextFormField(
+          keyboardType: widget.keyboardType,
           focusNode: focusNode,
           controller: widget.controller,
           obscureText: _isObcureText,
+          maxLines: widget.isMultiline ? null : 1,
           style: textStyles.labelMedium?.copyWith(
             color: _currentState == TextFieldState.error
                 ? colorStyle.textNegative
@@ -91,6 +104,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
           validator: (value) {
             _validate(value);
             return widget.validator?.call(value);
+          },
+          onChanged: (value) {
+            widget.onChanged?.call(value);
           },
           decoration: InputDecoration(
             errorStyle: textStyles.labelSmall?.copyWith(
