@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
@@ -25,13 +26,14 @@ class _LoaderScreenState extends State<LoaderScreen> {
     final token = await authRepository.getToken();
     final user = await authRepository.getUser();
     final isLoggedIn = token != null && user != null;
-    print(token);
 
     if (!mounted) return;
     if (isLoggedIn) {
       context.router.replace(MainRoute());
     } else {
-      context.router.replace(OnboardingRoute());
+      Platform.isAndroid
+          ? context.router.replace(SplashRoute())
+          : context.router.replace(OnboardingRoute());
     }
   }
 
