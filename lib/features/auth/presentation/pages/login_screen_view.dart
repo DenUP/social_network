@@ -75,13 +75,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
         }
         if (state is AuthSuccess) {
           context.read<ProfileBloc>().add(ProfileSignInEvent());
-          print('Начало');
-          print('uSER');
-          print(await getIt<AuthRepository>().getUser());
-          print('Token');
-          print(await getIt<AuthRepository>().getToken());
-          print('конец');
-          context.router.replace(MainRoute());
+             context.router.replace(MainRoute());
         }
       },
       builder: (context, state) {

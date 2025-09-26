@@ -21,7 +21,6 @@ class S3Image {
   }
 
   Future<void> uploadFileToS3(String getImageUrl, File file) async {
-    print("uploadFileToS3 - $getImageUrl");
     await dio.put(
       getImageUrl,
       data: file.openRead(),

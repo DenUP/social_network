@@ -42,6 +42,7 @@ class _CreatePostScreenViewState extends State<CreatePostScreenView> {
     final textStyles = Theme.of(context).textTheme;
     return BlocConsumer<CreatePostBloc, CreatePostState>(
       listener: (context, state) {
+        print(state);
         if (state is CreatePostSuccess) {
           context.router.replace(MainRoute());
         }
