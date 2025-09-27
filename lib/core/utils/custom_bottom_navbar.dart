@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class CustomBottomNavbar extends StatelessWidget {
   final int currentIndex;
@@ -14,8 +14,8 @@ class CustomBottomNavbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     return BottomNavigationBar(
       selectedItemColor: colorStyle.textAccent,
       selectedLabelStyle: textStyles.titleLarge?.copyWith(

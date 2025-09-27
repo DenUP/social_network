@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class CustomRadioButton extends StatelessWidget {
   final String title;
@@ -14,9 +14,9 @@ class CustomRadioButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightTheme = Theme.of(context).isLight;
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final lightTheme = context.isLight;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
 
     return Transform.translate(
       offset: Offset(-6, 0),

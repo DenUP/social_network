@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class CustomAvatar extends StatelessWidget {
   final String? avatarUrl;
@@ -18,8 +17,8 @@ class CustomAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final colorStyle = context.appColors;
+    final lightTheme = context.isLight;
 
     return CircleAvatar(
       radius: radius,

@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_image.dart';
 import 'package:share_your_tales/features/post/presentation/widget/row_author.dart';
@@ -46,8 +46,8 @@ class _DetailPostScreenState extends State<DetailPostScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     // дата
     DateTime parsedDate = DateTime.parse(widget.post.updatedAt);
     String formattedDate = DateFormat('dd.MM.yyyy').format(parsedDate);

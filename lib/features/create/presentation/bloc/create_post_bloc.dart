@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_your_tales/features/create/domain/repository/create_repository.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 

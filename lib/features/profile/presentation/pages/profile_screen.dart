@@ -3,7 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 import 'package:share_your_tales/core/utils/custom_radio_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
@@ -74,9 +74,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lightTheme = Theme.of(context).isLight;
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final lightTheme = context.isLight;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     return BlocConsumer<ProfileBloc, ProfileState>(
       listener: (context, state) {},
       builder: (context, state) {

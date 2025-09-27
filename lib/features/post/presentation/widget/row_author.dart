@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/utils/custom_avatar.dart';
 
 class RowAuthor extends StatelessWidget {
@@ -26,8 +26,8 @@ class RowAuthor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     return Row(
       children: [
         // Avatar

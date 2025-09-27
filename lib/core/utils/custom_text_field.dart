@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 enum TextFieldState { initial, focused, error, success, disabled }
 
@@ -60,8 +60,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
 
     Color getInputColor() {
       switch (_currentState) {

@@ -1,19 +1,18 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 Future<String?> showDialogAvatar(
   BuildContext context, {
   String? avatarUrl,
   File? avatarFile,
 }) async {
-  final colorStyle = Theme.of(context).appColors;
-  final textStyles = Theme.of(context).textTheme;
-  final lightTheme = Theme.of(context).isLight;
+  final colorStyle = context.appColors;
+  final textStyles = context.textStyles;
+  final lightTheme = context.isLight;
   final picker = ImagePicker();
 
   bool hasAvatar = avatarUrl != null || avatarFile != null;

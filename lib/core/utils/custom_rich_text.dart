@@ -16,8 +16,8 @@ class CustomRichText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     return Center(
       child: RichText(
         textAlign: TextAlign.center,
