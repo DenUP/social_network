@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_image.dart';

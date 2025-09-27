@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 
 class CustomAvatar extends StatelessWidget {

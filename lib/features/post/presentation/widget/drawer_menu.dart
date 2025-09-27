@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
@@ -26,7 +27,7 @@ class _DrawerMenuState extends State<DrawerMenu> {
     final themeProvider = Provider.of<ThemeProvider>(context);
     final colorStyle = Theme.of(context).appColors;
     final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final lightTheme = Theme.of(context).isLight;
 
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
@@ -132,7 +133,9 @@ class _DrawerMenuState extends State<DrawerMenu> {
                       onTap: () async {
                         await getIt.get<AuthRepository>().signOut();
                         if (!mounted) return;
-                        this.context.read<ProfileBloc>().add(ProfileSignOutEvent());
+                        this.context.read<ProfileBloc>().add(
+                          ProfileSignOutEvent(),
+                        );
                         if (!mounted) return;
                         this.context.router.replace(LoaderRoute());
                       },

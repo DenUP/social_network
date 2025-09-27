@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:share_your_tales/core/theme/app_text.dart';
 import 'package:share_your_tales/core/theme/data/dark_color_scheme.dart';
 import 'package:share_your_tales/core/theme/data/light_color_scheme.dart';
-import 'package:share_your_tales/core/theme/domain/app_color_scheme.dart';
 
-extension AppTheme on ThemeData {
-  AppColorScheme get appColors =>
-      brightness == Brightness.light ? LightColorScheme() : DarkColorScheme();
-}
+
 
 ThemeData createLightTheme() => ThemeData.light().copyWith(
   colorScheme: ColorScheme.light(

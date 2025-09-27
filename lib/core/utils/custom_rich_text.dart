@@ -1,13 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 
-class CustimRichText extends StatelessWidget {
+class CustomRichText extends StatelessWidget {
   final String text;
   final String buttonText;
   final PageRouteInfo route;
-  const CustimRichText({
+  const CustomRichText({
     super.key,
     required this.text,
     required this.buttonText,
