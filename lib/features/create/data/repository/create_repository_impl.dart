@@ -6,7 +6,7 @@ import 'package:share_your_tales/features/create/domain/repository/create_remote
 import 'package:share_your_tales/features/create/domain/repository/create_repository.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
-
+  
 class CreateRepositoryImpl implements CreateRepository {
   final AuthLocalDataSource authLocalDataSource;
   final CreateRemoteDataSource createRemoteDataSource;

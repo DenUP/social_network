@@ -39,14 +39,19 @@ class CustomButton extends StatelessWidget {
             : Text(
                 title,
                 style: textStyles.bodyMedium?.copyWith(
-                  color: onTap == null
-                      ? colorStyle.textDisable
-                      : lightTheme
-                      ? colorStyle.textContrast
-                      : colorStyle.textAccent,
+                  color: _colorOnTap(context),
                 ),
               ),
       ),
     );
+  }
+
+  Color _colorOnTap(BuildContext context) {
+    final colorStyle = context.appColors;
+    final lightTheme = context.isLight;
+    if (onTap == null) {
+      return colorStyle.textDisable;
+    }
+    return lightTheme ? colorStyle.textContrast : colorStyle.textAccent;
   }
 }
