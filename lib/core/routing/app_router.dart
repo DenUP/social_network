@@ -33,7 +33,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: '/', page: LoaderRoute.page, initial: true),
     AutoRoute(path: '/detailpost', page: DetailPostRoute.page),
     AutoRoute(path: '/profile', page: ProfileRoute.page),
-    AutoRoute(path: '/c', page: CreatePostRoute.page),
+    AutoRoute(path: '/create', page: CreatePostRoute.page),
 
     AutoRoute(
       path: '/main',
