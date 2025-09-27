@@ -6,8 +6,6 @@ import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/utils/custim_rich_text.dart';
 import 'package:share_your_tales/core/utils/custom_button.dart';
 import 'package:share_your_tales/core/utils/custom_text_field.dart';
-import 'package:share_your_tales/dependecy_injection.dart';
-import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
@@ -75,7 +73,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
         }
         if (state is AuthSuccess) {
           context.read<ProfileBloc>().add(ProfileSignInEvent());
-             context.router.replace(MainRoute());
+          context.router.replace(MainRoute());
         }
       },
       builder: (context, state) {

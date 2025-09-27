@@ -33,11 +33,14 @@ Future<String?> showDialogAvatar(
                 final pickedFile = await picker.pickImage(
                   source: ImageSource.camera,
                 );
+
                 if (pickedFile != null) {
+                  if (!context.mounted) return;
                   final cropped = await _showCropDialog(
                     context,
                     pickedFile.path,
                   );
+                  if (!context.mounted) return;
                   if (cropped != null) Navigator.pop(context, cropped);
                 }
               },
@@ -54,10 +57,12 @@ Future<String?> showDialogAvatar(
                   source: ImageSource.gallery,
                 );
                 if (pickedFile != null) {
+                  if (!context.mounted) return;
                   final cropped = await _showCropDialog(
                     context,
                     pickedFile.path,
                   );
+                  if (!context.mounted) return;
                   if (cropped != null) Navigator.pop(context, cropped);
                 }
               },
@@ -111,7 +116,7 @@ Future<String?> _showCropDialog(BuildContext context, String imagePath) async {
 
     return croppedFile?.path;
   } catch (e) {
-    print("Ошибка при обрезке: $e");
+    debugPrint("Ошибка при обрезке: $e");
     return null;
   }
 }

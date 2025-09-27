@@ -131,9 +131,10 @@ class _DrawerMenuState extends State<DrawerMenu> {
                     InkWell(
                       onTap: () async {
                         await getIt.get<AuthRepository>().signOut();
-                        context.read<ProfileBloc>().add(ProfileSignOutEvent());
-
-                        context.router.replace(LoaderRoute());
+                        if (!mounted) return;
+                        this.context.read<ProfileBloc>().add(ProfileSignOutEvent());
+                        if (!mounted) return;
+                        this.context.router.replace(LoaderRoute());
                       },
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
