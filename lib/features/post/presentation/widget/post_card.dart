@@ -31,9 +31,9 @@ class PostCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Card(
+        margin: EdgeInsets.only(bottom: 4),
         elevation: 0,
         borderOnForeground: false,
-        margin: EdgeInsets.all(0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(0),
         ),
