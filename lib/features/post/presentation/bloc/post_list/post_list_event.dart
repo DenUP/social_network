@@ -19,7 +19,7 @@ final class PostListLoadedEvent extends PostListEvent {
 final class PostLoadedEvent extends PostListEvent {
   final String id;
 
-  PostLoadedEvent({required this.id});
+  const PostLoadedEvent({required this.id});
 
   @override
   List<Object> get props => [id];

@@ -14,7 +14,7 @@ final class CreatePostLoading extends CreatePostState {}
 final class CreatePostSuccess extends CreatePostState {
   final Post post;
 
-  CreatePostSuccess({required this.post});
+  const CreatePostSuccess({required this.post});
   @override
   List<Object> get props => [post];
 }
@@ -22,7 +22,7 @@ final class CreatePostSuccess extends CreatePostState {
 final class CreatePostError extends CreatePostState {
   final String message;
 
-  CreatePostError({required this.message});
+  const CreatePostError({required this.message});
   @override
   List<Object> get props => [message];
 }

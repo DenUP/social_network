@@ -12,7 +12,7 @@ final class CreatePostAddEvent extends CreatePostEvent {
   final String description;
   final File mediaUrl;
 
-  CreatePostAddEvent({
+  const CreatePostAddEvent({
     required this.title,
     required this.description,
     required this.mediaUrl,

@@ -15,7 +15,7 @@ class User extends Equatable {
   final String? updatedAt;
   final String? deletedAt;
 
-  User({
+  const User({
     required this.id,
     required this.firstName,
     required this.lastName,
