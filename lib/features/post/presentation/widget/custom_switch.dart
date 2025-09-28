@@ -7,7 +7,7 @@ class CustomSwitch extends StatefulWidget {
   const CustomSwitch({super.key, required this.onChanged});
 
   @override
-  _CustomSwitchState createState() => _CustomSwitchState();
+  State<CustomSwitch> createState() => _CustomSwitchState();
 }
 
 class _CustomSwitchState extends State<CustomSwitch> {
