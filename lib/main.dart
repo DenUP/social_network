@@ -5,6 +5,7 @@ import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
 import 'package:share_your_tales/dependecy_injection.dart';
+import 'package:share_your_tales/features/profile/domain/repository/profile_repository.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 
 Future<void> main() async {
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          ProfileBloc(profileRepository: getIt())..add(ProfileGetUserEvent()),
+          ProfileBloc(profileRepository: getIt<ProfileRepository>())..add(ProfileGetUserEvent()),
       child: ChangeNotifierProvider(
         create: (context) => ThemeProvider(),
         child: Consumer<ThemeProvider>(
