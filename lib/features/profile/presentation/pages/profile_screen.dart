@@ -123,6 +123,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onPressed: state.hasChanges
                     ? () {
                         if (_keyForm.currentState!.validate()) {
+                          // Скрываем клавиатуру
+                          FocusScope.of(context).unfocus();
                           context.read<ProfileBloc>().add(
                             ProfileEditUserEvent(
                               email: _emailController.text,
@@ -273,12 +275,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               CustomRadioButton(
                                 title: 'Male',
                                 value: 1,
-                                onTap: () => setState(() => _selectValue = 1),
+                                onTap: () =>
+                                    setState(() => _handleGenderChange(1)),
                               ),
                               CustomRadioButton(
                                 title: 'Female',
                                 value: 2,
-                                onTap: () => setState(() => _selectValue = 2),
+                                onTap: () =>
+                                    setState(() => _handleGenderChange(2)),
                               ),
                             ],
                           ),
@@ -299,6 +303,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   "${pickedDate.year}-"
                                   "${pickedDate.month.toString().padLeft(2, '0')}-"
                                   "${pickedDate.day.toString().padLeft(2, '0')}";
+                              _dispatchProfileChanged();
                             }
                           },
                           child: AbsorbPointer(
@@ -362,6 +367,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         );
       },
     );
+  }
+
+  void _handleGenderChange(int? value) {
+    setState(() {
+      _selectValue = value;
+    });
+
+    _dispatchProfileChanged();
   }
 
   void _dispatchProfileChanged() {
