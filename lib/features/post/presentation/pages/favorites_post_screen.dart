@@ -94,11 +94,16 @@ class FavoritesPostScreen extends StatelessWidget {
     );
   }
 
-  void _onLikePressed(BuildContext context, Post post) {
+  void _onLikePressed(BuildContext context, Post post) async {
     if (!post.isLiked) {
       context.read<PostListBloc>().add(PostLikeEvent(id: post.id));
     } else {
       context.read<PostListBloc>().add(PostUnLikeEvent(id: post.id));
+      await Future.delayed(Duration(milliseconds: 300));
+      if (!context.mounted) return;
+      context.read<PostListBloc>().add(
+        FavoriteListLoadedEvent(afterCursor: null),
+      );
     }
   }
 }
