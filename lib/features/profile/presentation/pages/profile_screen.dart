@@ -268,6 +268,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             setState(() {
                               _selectValue = value;
                             });
+                            _dispatchProfileChanged();
                           },
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,14 +276,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               CustomRadioButton(
                                 title: 'Male',
                                 value: 1,
-                                onTap: () =>
-                                    setState(() => _handleGenderChange(1)),
+                                onTap: () {
+                                  setState(() {
+                                    _selectValue = 1;
+                                  });
+                                  _dispatchProfileChanged();
+                                },
                               ),
                               CustomRadioButton(
                                 title: 'Female',
                                 value: 2,
-                                onTap: () =>
-                                    setState(() => _handleGenderChange(2)),
+                                onTap: () {
+                                  setState(() {
+                                    _selectValue = 2;
+                                  });
+                                  _dispatchProfileChanged();
+                                },
                               ),
                             ],
                           ),
@@ -367,14 +376,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         );
       },
     );
-  }
-
-  void _handleGenderChange(int? value) {
-    setState(() {
-      _selectValue = value;
-    });
-
-    _dispatchProfileChanged();
   }
 
   void _dispatchProfileChanged() {
