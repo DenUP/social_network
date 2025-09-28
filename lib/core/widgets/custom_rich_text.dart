@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:share_your_tales/core/extensions/theme_extensions.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class CustomRichText extends StatelessWidget {
   final String text;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:share_your_tales/core/extensions/context_extensions.dart';
-import 'package:share_your_tales/core/utils/custom_avatar.dart';
+import 'package:share_your_tales/core/widgets/custom_avatar.dart';
 
 class RowAuthor extends StatelessWidget {
   final VoidCallback onLikePressed;

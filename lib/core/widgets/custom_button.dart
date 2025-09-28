@@ -14,7 +14,6 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightTheme = context.isLight;
     final colorStyle = context.appColors;
     final textStyles = context.textStyles;
     return SizedBox(

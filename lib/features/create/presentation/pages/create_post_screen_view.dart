@@ -8,8 +8,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/utils/custom_button.dart';
-import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/core/widgets/custom_button.dart';
+import 'package:share_your_tales/core/widgets/custom_text_field.dart';
 import 'package:share_your_tales/features/create/presentation/bloc/create_post_bloc.dart';
 
 @RoutePage()

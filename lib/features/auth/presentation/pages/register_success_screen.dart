@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/utils/custom_button.dart';
+import 'package:share_your_tales/core/widgets/custom_button.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
 
 @RoutePage()
