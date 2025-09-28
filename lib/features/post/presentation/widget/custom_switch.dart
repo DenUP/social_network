@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class CustomSwitch extends StatefulWidget {
   final Function(int index) onChanged;
@@ -30,9 +30,9 @@ class _CustomSwitchState extends State<CustomSwitch> {
   }
 
   Widget _buildButton(String text, int index) {
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final lightTheme = context.isLight;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     final isSelected = _selectedIndex == index;
     return Expanded(
       child: GestureDetector(

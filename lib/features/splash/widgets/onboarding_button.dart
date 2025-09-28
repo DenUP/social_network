@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
 import 'package:share_your_tales/core/theme/app_color.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
 
 class OnboardingButton extends StatelessWidget {
   const OnboardingButton({super.key});
@@ -19,7 +19,7 @@ class OnboardingButton extends StatelessWidget {
             borderRadius: BorderRadiusGeometry.circular(21),
           ),
         ),
-        onPressed: () => context.router.push(RegisterRoute()),
+        onPressed: () => context.router.replace(RegisterRoute()),
         child: Text(
           'Create an account',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(

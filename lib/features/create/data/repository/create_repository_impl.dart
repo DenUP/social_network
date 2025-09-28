@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:path/path.dart' as path;
-import 'package:share_your_tales/core/utils/s3_image.dart';
+import 'package:share_your_tales/core/widgets/s3_image.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/create/domain/repository/create_remote_data_source.dart';
 import 'package:share_your_tales/features/create/domain/repository/create_repository.dart';

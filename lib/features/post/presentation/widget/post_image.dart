@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 
 class PostImage extends StatelessWidget {
   final String imageUrl;
@@ -7,8 +7,8 @@ class PostImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final colorStyle = context.appColors;
+    final lightTheme = context.isLight;
 
     Color colorForContainer = lightTheme
         ? colorStyle.primaryInitial

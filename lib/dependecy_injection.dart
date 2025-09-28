@@ -3,7 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:graphql/client.dart';
 import 'package:share_your_tales/core/graphql/graphql_client.dart';
-import 'package:share_your_tales/core/utils/s3_image.dart';
+import 'package:share_your_tales/core/widgets/s3_image.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_local_data_source_impl.dart';
 import 'package:share_your_tales/features/auth/data/repository/auth_remote_data_source_impl.dart';

@@ -1,13 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
-import 'package:share_your_tales/core/utils/custim_rich_text.dart';
-import 'package:share_your_tales/core/utils/custom_button.dart';
-import 'package:share_your_tales/core/utils/custom_text_field.dart';
-import 'package:share_your_tales/dependecy_injection.dart';
-import 'package:share_your_tales/features/auth/domain/repository/auth_repository.dart';
+import 'package:share_your_tales/core/widgets/custom_rich_text.dart';
+import 'package:share_your_tales/core/widgets/custom_button.dart';
+import 'package:share_your_tales/core/widgets/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
@@ -49,6 +47,8 @@ class _LoginScreenViewState extends State<LoginScreenView> {
   void dispose() {
     _emailController.removeListener(_validateForm);
     _passwordController.removeListener(_validateForm);
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -75,12 +75,6 @@ class _LoginScreenViewState extends State<LoginScreenView> {
         }
         if (state is AuthSuccess) {
           context.read<ProfileBloc>().add(ProfileSignInEvent());
-          print('Начало');
-          print('uSER');
-          print(await getIt<AuthRepository>().getUser());
-          print('Token');
-          print(await getIt<AuthRepository>().getToken());
-          print('конец');
           context.router.replace(MainRoute());
         }
       },
@@ -150,7 +144,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
                 right: 16,
                 child: Column(
                   children: [
-                    CustimRichText(
+                    CustomRichText(
                       text: 'No account?',
                       buttonText: 'Register',
                       route: RegisterRoute(),

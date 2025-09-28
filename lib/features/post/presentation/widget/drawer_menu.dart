@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/core/theme/provider/theme_provider.dart';
 import 'package:share_your_tales/dependecy_injection.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
@@ -24,9 +24,9 @@ class _DrawerMenuState extends State<DrawerMenu> {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
+    final lightTheme = context.isLight;
 
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
@@ -131,9 +131,12 @@ class _DrawerMenuState extends State<DrawerMenu> {
                     InkWell(
                       onTap: () async {
                         await getIt.get<AuthRepository>().signOut();
-                        context.read<ProfileBloc>().add(ProfileSignOutEvent());
-
-                        context.router.replace(LoaderRoute());
+                        if (!mounted) return;
+                        this.context.read<ProfileBloc>().add(
+                          ProfileSignOutEvent(),
+                        );
+                        if (!mounted) return;
+                        this.context.router.replace(LoaderRoute());
                       },
                       child: Row(
                         mainAxisSize: MainAxisSize.max,

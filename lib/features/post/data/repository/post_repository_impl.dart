@@ -1,5 +1,5 @@
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
-import 'package:share_your_tales/core/utils/s3_image.dart';
+import 'package:share_your_tales/core/widgets/s3_image.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
 import 'package:share_your_tales/features/post/data/mapper/post_mapper.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';

@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:path/path.dart' as path;
 
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
-import 'package:share_your_tales/core/utils/s3_image.dart';
+import 'package:share_your_tales/core/widgets/s3_image.dart';
 import 'package:share_your_tales/features/auth/data/mapper/user_mapper.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/domain/repository/auth_local_data_source.dart';
@@ -101,14 +101,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<void> delImageUrl(String fileName) async {
-    print("delImageUrl -  $fileName");
     final token = await authLocalDataSource.getToken();
     if (token == null) {
       throw Exception('Token is nullable');
     }
     final uri = Uri.parse(fileName);
     final fileKey = uri.path.substring(1);
-    print('fileKey - $fileKey');
     await s3image.delImageUrl(
       token: token,
       fileName: fileKey,

@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(seconds: Platform.isAndroid ? 3 : 0), () {
         if (!mounted) return;
-        Platform.isAndroid ? context.router.push(OnboardingRoute()) : null;
+        Platform.isAndroid ? context.router.replace(OnboardingRoute()) : null;
       });
     });
   }

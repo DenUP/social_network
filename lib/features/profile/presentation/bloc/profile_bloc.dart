@@ -70,11 +70,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       if (event.deleteAvatar &&
           event.avatarUrl != null &&
           event.avatarUrl!.isNotEmpty) {
-        print('Delete file');
         await profileRepository.delImageUrl(event.avatarUrl!);
         avatarUrl = null;
       } else if (event.avatarFile != null) {
-        print('Upload avatar');
         avatarUrl = await profileRepository.uploadAvatar(event.avatarFile!);
       }
       final user = await profileRepository.editProfile(
@@ -90,7 +88,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       );
       emit(ProfileSuccess(user: user));
     } catch (e) {
-      print(e);
       emit(ProfileError(error: e.toString()));
     }
   }

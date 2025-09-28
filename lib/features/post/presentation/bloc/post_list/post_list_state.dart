@@ -29,7 +29,7 @@ final class PostListSuccess extends PostListState {
 final class DetailPostSuccess extends PostListState {
   final Post post;
 
-  DetailPostSuccess({required this.post});
+  const DetailPostSuccess({required this.post});
 
   @override
   List<Object> get props => [post];

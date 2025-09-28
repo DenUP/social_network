@@ -1,9 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/graphql/schema.graphql.dart';
-import 'package:share_your_tales/core/utils/custom_avatar.dart';
-import 'package:share_your_tales/core/utils/custom_bottom_navbar.dart';
+import 'package:share_your_tales/core/widgets/custom_avatar.dart';
+import 'package:share_your_tales/core/widgets/custom_bottom_navbar.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/pages/favorites_post_screen.dart';
 import 'package:share_your_tales/features/post/presentation/pages/home_screen.dart';
@@ -13,7 +14,7 @@ import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc
 
 @RoutePage()
 class MainScreenView extends StatefulWidget {
-  const MainScreenView({super.key,});
+  const MainScreenView({super.key});
 
   @override
   State<MainScreenView> createState() => _MainScreenViewState();
@@ -50,7 +51,7 @@ class _MainScreenViewState extends State<MainScreenView> {
 
   @override
   Widget build(BuildContext context) {
-    final textStyles = Theme.of(context).textTheme;
+    final textStyles = context.textStyles;
 
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {

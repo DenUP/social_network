@@ -3,10 +3,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
-import 'package:share_your_tales/core/utils/custom_avatar.dart';
-import 'package:share_your_tales/core/utils/custom_radio_button.dart';
-import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
+import 'package:share_your_tales/core/widgets/custom_avatar.dart';
+import 'package:share_your_tales/core/widgets/custom_radio_button.dart';
+import 'package:share_your_tales/core/widgets/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/domain/entity/user.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 import 'package:share_your_tales/features/profile/presentation/bloc/profile_bloc.dart';
@@ -73,10 +73,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _surNameController.dispose();
+    _bDatController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _countryController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
+    final lightTheme = context.isLight;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
     return BlocConsumer<ProfileBloc, ProfileState>(
       listener: (context, state) {},
       builder: (context, state) {
@@ -111,6 +123,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onPressed: state.hasChanges
                     ? () {
                         if (_keyForm.currentState!.validate()) {
+                          // Скрываем клавиатуру
+                          FocusScope.of(context).unfocus();
                           context.read<ProfileBloc>().add(
                             ProfileEditUserEvent(
                               email: _emailController.text,
@@ -254,6 +268,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             setState(() {
                               _selectValue = value;
                             });
+                            _dispatchProfileChanged();
                           },
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,12 +276,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               CustomRadioButton(
                                 title: 'Male',
                                 value: 1,
-                                onTap: () => setState(() => _selectValue = 1),
+                                onTap: () {
+                                  setState(() {
+                                    _selectValue = 1;
+                                  });
+                                  _dispatchProfileChanged();
+                                },
                               ),
                               CustomRadioButton(
                                 title: 'Female',
                                 value: 2,
-                                onTap: () => setState(() => _selectValue = 2),
+                                onTap: () {
+                                  setState(() {
+                                    _selectValue = 2;
+                                  });
+                                  _dispatchProfileChanged();
+                                },
                               ),
                             ],
                           ),
@@ -287,6 +312,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   "${pickedDate.year}-"
                                   "${pickedDate.month.toString().padLeft(2, '0')}-"
                                   "${pickedDate.day.toString().padLeft(2, '0')}";
+                              _dispatchProfileChanged();
                             }
                           },
                           child: AbsorbPointer(

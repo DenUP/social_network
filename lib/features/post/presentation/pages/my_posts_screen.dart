@@ -2,8 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:share_your_tales/core/extensions/context_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
 import 'package:share_your_tales/features/post/domain/entity/post.dart';
 import 'package:share_your_tales/features/post/presentation/bloc/post_list/post_list_bloc.dart';
 import 'package:share_your_tales/features/post/presentation/widget/post_card.dart';
@@ -14,9 +14,9 @@ class MyPostsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorStyle = Theme.of(context).appColors;
-    final textStyles = Theme.of(context).textTheme;
-    final lightTheme = Theme.of(context).brightness == Brightness.light;
+    final colorStyle = context.appColors;
+    final textStyles = context.textStyles;
+    final lightTheme = context.isLight;
 
     return BlocConsumer<PostListBloc, PostListState>(
       listener: (context, state) {
@@ -135,7 +135,7 @@ class MyPostsScreen extends StatelessWidget {
             backgroundColor: lightTheme
                 ? colorStyle.primaryInitial
                 : colorStyle.iconAccent,
-            onPressed: () => context.router.push(CreatePostRoute()),
+            onPressed: () => context.router.replace(CreatePostRoute()),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32),
             ),

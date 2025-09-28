@@ -22,7 +22,7 @@ final class ProfileChangedEvent extends ProfileEvent {
   final File? avatarFile;
   final bool deleteAvatar;
 
-  ProfileChangedEvent({
+  const ProfileChangedEvent({
     required this.firstName,
     required this.lastName,
     required this.middleName,

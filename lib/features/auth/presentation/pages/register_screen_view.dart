@@ -1,11 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_your_tales/core/extensions/theme_extensions.dart';
 import 'package:share_your_tales/core/routing/app_router.dart';
-import 'package:share_your_tales/core/theme/app_theme.dart';
-import 'package:share_your_tales/core/utils/custim_rich_text.dart';
-import 'package:share_your_tales/core/utils/custom_button.dart';
-import 'package:share_your_tales/core/utils/custom_text_field.dart';
+import 'package:share_your_tales/core/widgets/custom_rich_text.dart';
+import 'package:share_your_tales/core/widgets/custom_button.dart';
+import 'package:share_your_tales/core/widgets/custom_text_field.dart';
 import 'package:share_your_tales/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:share_your_tales/features/auth/utils/auth_validators.dart';
 
@@ -55,6 +55,9 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
     _emailController.removeListener(_validateForm);
     _passwordController.removeListener(_validateForm);
     _confirmPasswordController.removeListener(_validateForm);
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -82,7 +85,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.router.push(RegisterSuccessRoute());
+          context.router.replace(RegisterSuccessRoute());
         }
       },
       builder: (context, state) {
@@ -168,7 +171,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
                 right: 16,
                 child: Column(
                   children: [
-                    CustimRichText(
+                    CustomRichText(
                       text: 'Already have an account? ',
                       buttonText: 'Log in',
                       route: LoginRoute(),
