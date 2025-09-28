@@ -55,6 +55,9 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
     _emailController.removeListener(_validateForm);
     _passwordController.removeListener(_validateForm);
     _confirmPasswordController.removeListener(_validateForm);
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 

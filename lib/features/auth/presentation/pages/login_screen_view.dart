@@ -47,6 +47,8 @@ class _LoginScreenViewState extends State<LoginScreenView> {
   void dispose() {
     _emailController.removeListener(_validateForm);
     _passwordController.removeListener(_validateForm);
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 

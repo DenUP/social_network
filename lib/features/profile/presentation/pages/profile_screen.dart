@@ -73,6 +73,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _surNameController.dispose();
+    _bDatController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _countryController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final lightTheme = context.isLight;
     final colorStyle = context.appColors;

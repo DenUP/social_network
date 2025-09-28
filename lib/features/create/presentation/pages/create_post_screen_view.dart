@@ -37,6 +37,13 @@ class _CreatePostScreenViewState extends State<CreatePostScreenView> {
   }
 
   @override
+  void dispose() {
+    _titleController.dispose();
+    _postController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colorStyle = context.appColors;
     final textStyles = context.textStyles;
