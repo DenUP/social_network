@@ -21,7 +21,7 @@ class OnboardingRichText extends StatelessWidget {
             text: 'Log in',
             recognizer: TapGestureRecognizer()
               ..onTap = () {
-                context.router.push(LoginRoute());
+                context.router.replace(LoginRoute());
               },
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               decoration: TextDecoration.underline,

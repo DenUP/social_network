@@ -19,7 +19,7 @@ class OnboardingButton extends StatelessWidget {
             borderRadius: BorderRadiusGeometry.circular(21),
           ),
         ),
-        onPressed: () => context.router.push(RegisterRoute()),
+        onPressed: () => context.router.replace(RegisterRoute()),
         child: Text(
           'Create an account',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(

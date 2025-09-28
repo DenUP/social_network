@@ -31,7 +31,7 @@ class CustomRichText extends StatelessWidget {
             TextSpan(
               text: buttonText,
               recognizer: TapGestureRecognizer()
-                ..onTap = () => context.router.push(route),
+                ..onTap = () => context.router.replace(route),
               style: textStyles.bodyMedium?.copyWith(
                 decoration: TextDecoration.underline,
                 color: colorStyle.textAccent,

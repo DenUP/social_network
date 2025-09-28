@@ -85,7 +85,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
           _keyForm.currentState?.validate();
         }
         if (state is AuthSuccess) {
-          context.router.push(RegisterSuccessRoute());
+          context.router.replace(RegisterSuccessRoute());
         }
       },
       builder: (context, state) {

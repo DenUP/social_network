@@ -91,7 +91,7 @@ class HomeScreen extends StatelessWidget {
                           color: colorStyle.primaryPressed,
                         ),
                       )
-                    : SizedBox(child: Text('Error $state')),
+                    : SizedBox(),
               ),
             ],
           ),
