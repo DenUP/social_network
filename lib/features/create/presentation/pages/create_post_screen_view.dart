@@ -180,7 +180,7 @@ class _CreatePostScreenViewState extends State<CreatePostScreenView> {
                   CustomButton(
                     isLoading: state is CreatePostLoading,
                     title: 'Publish',
-                    onTap: !_canPublish
+                    onTap: !_canPublish || state is CreatePostLoading
                         ? null
                         : () {
                             context.read<CreatePostBloc>().add(
