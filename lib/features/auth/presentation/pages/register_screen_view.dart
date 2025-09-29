@@ -80,7 +80,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
       listener: (context, state) {
         if (state is AuthError) {
           setState(() {
-            serverErrorMessage = state.message;
+            serverErrorMessage = 'Enter correct e-mail and password';
           });
           _keyForm.currentState?.validate();
         }
@@ -90,86 +90,81 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
       },
       builder: (context, state) {
         return Scaffold(
-          body: Stack(
-            children: [
-              Padding(
-                padding: EdgeInsetsGeometry.symmetric(
-                  horizontal: 16,
-                  vertical: 44,
-                ),
-                child: Form(
-                  autovalidateMode: AutovalidateMode.onUnfocus,
-                  key: _keyForm,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Join us',
-                        style: Theme.of(context).textTheme.displaySmall
-                            ?.copyWith(
-                              color: Theme.of(context).appColors.textAccent,
-                            ),
-                      ),
+          resizeToAvoidBottomInset: true,
+          body: Padding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Form(
+                    autovalidateMode: AutovalidateMode.onUnfocus,
+                    key: _keyForm,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Join us',
+                          style: Theme.of(context).textTheme.displaySmall
+                              ?.copyWith(
+                                color: Theme.of(context).appColors.textAccent,
+                              ),
+                        ),
 
-                      Text(
-                        'You will be able to fully communicate',
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(
-                              color: Theme.of(context).appColors.textPrimary,
-                            ),
-                      ),
-                      SizedBox(height: 40),
-                      CustomTextField(
-                        title: 'E-mail',
-                        hintText: 'Enter your e-mail',
-                        controller: _emailController,
-                        validator: (value) {
-                          if (serverErrorMessage != null) {
-                            return serverErrorMessage;
-                          }
-                          return validatorEmail(value);
-                        },
-                      ),
-                      SizedBox(height: 16),
-                      CustomTextField(
-                        title: 'Password',
-                        hintText: 'Enter your password',
-                        controller: _passwordController,
-                        isObscureText: true,
-                        validator: (value) {
-                          if (serverErrorMessage != null) {
-                            return serverErrorMessage;
-                          }
-                          return validatorPassword(value);
-                        },
-                      ),
-                      SizedBox(height: 16),
-                      CustomTextField(
-                        title: 'Confirm password',
-                        hintText: 'Confirm your password',
-                        controller: _confirmPasswordController,
-                        isObscureText: true,
-                        validator: (value) {
-                          if (serverErrorMessage != null) {
-                            return serverErrorMessage;
-                          }
-                          final password = _passwordController.text;
-                          return validatorConfPassword(
-                            value: value,
-                            password: password,
-                          );
-                        },
-                      ),
-                    ],
+                        Text(
+                          'You will be able to fully communicate',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).appColors.textPrimary,
+                              ),
+                        ),
+                        SizedBox(height: 40),
+                        CustomTextField(
+                          title: 'E-mail',
+                          hintText: 'Enter your e-mail',
+                          controller: _emailController,
+                          validator: (value) {
+                            if (serverErrorMessage != null) {
+                              return serverErrorMessage;
+                            }
+                            return validatorEmail(value);
+                          },
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Password',
+                          hintText: 'Enter your password',
+                          controller: _passwordController,
+                          isObscureText: true,
+                          validator: (value) {
+                            if (serverErrorMessage != null) {
+                              return serverErrorMessage;
+                            }
+                            return validatorPassword(value);
+                          },
+                        ),
+                        SizedBox(height: 16),
+                        CustomTextField(
+                          title: 'Confirm password',
+                          hintText: 'Confirm your password',
+                          controller: _confirmPasswordController,
+                          isObscureText: true,
+                          validator: (value) {
+                            if (serverErrorMessage != null) {
+                              return serverErrorMessage;
+                            }
+                            final password = _passwordController.text;
+                            return validatorConfPassword(
+                              value: value,
+                              password: password,
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: 62,
-                left: 16,
-                right: 16,
-                child: Column(
+                Column(
                   children: [
                     CustomRichText(
                       text: 'Already have an account? ',
@@ -197,10 +192,11 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
                             }
                           : null,
                     ),
+                    SizedBox(height: 62),
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

@@ -50,7 +50,7 @@ class _CreatePostScreenViewState extends State<CreatePostScreenView> {
     return BlocConsumer<CreatePostBloc, CreatePostState>(
       listener: (context, state) {
         if (state is CreatePostSuccess) {
-          context.router.replace(MainRoute());
+          context.router.replaceAll([MainRoute()]);
         }
       },
       builder: (context, state) {
