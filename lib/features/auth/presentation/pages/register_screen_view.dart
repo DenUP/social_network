@@ -80,7 +80,7 @@ class _RegisterScreenViewState extends State<RegisterScreenView> {
       listener: (context, state) {
         if (state is AuthError) {
           setState(() {
-            serverErrorMessage = state.message;
+            serverErrorMessage = 'Enter correct e-mail and password';
           });
           _keyForm.currentState?.validate();
         }

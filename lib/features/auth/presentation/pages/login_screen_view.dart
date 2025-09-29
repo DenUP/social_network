@@ -69,7 +69,7 @@ class _LoginScreenViewState extends State<LoginScreenView> {
       listener: (context, state) async {
         if (state is AuthError) {
           setState(() {
-            serverErrorMessage = state.message;
+            serverErrorMessage = 'Enter correct e-mail and password';
           });
           _keyForm.currentState?.validate();
         }
